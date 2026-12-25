@@ -1,0 +1,47 @@
+/* The cut plan: jobs for the saw in a row, the slab with its pieces, and where the stone goes. */
+
+.job-tabs { display: flex; gap: 32px; margin-bottom: 20px; border-bottom: 1px solid var(--line-strong); overflow-x: auto; }
+.job-tabs a { padding: 2px 0 11px; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; white-space: nowrap; line-height: 1.35; }
+.job-tabs small { display: block; }
+.job-tabs a:hover { color: var(--ink); }
+.job-tabs [aria-current="page"] { border-color: var(--green); color: var(--ink); font-weight: 500; }
+
+.cut-desk { --above: 192px; display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; }
+.cut-desk > .card:first-child { display: flex; flex-direction: column; }
+.cut-desk header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 38px; margin-bottom: 18px; }
+.cut-tools { display: flex; align-items: center; gap: 14px; }
+.slab-choice { display: flex; align-items: center; gap: 10px; color: var(--ink-3); white-space: nowrap; }
+.slab-choice select { height: 38px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); color: var(--ink); }
+.cut-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; margin-block: 12px; }
+.piece-bar { display: flex; align-items: flex-end; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.piece-bar p { margin-right: auto; align-self: center; line-height: 1.4; }
+.piece-bar small { display: block; font-size: 15px; }
+.piece-bar .field { width: 160px; }
+.piece-bar .btn { height: 40px; }
+.cut-question { align-self: center; padding-right: 6px; }
+.cut-done { margin-bottom: 16px; color: var(--accent); }
+
+.waste strong { display: block; margin-top: 6px; font-size: 44px; line-height: 1.15; font-weight: 500; letter-spacing: -0.04em; }
+.waste > p { color: var(--ink-3); }
+.waste .is-cut { --part: var(--ink); }
+.waste .is-leftover { --part: var(--green); }
+.waste .is-waste { --part: #ccd4d0; }
+.stone-bar { display: flex; gap: 2px; height: 14px; margin: 22px 0 12px; }
+.stone-bar i { border-radius: 3px; background: var(--part); transition: width 180ms; }
+.stone-part { display: flex; align-items: center; }
+.stone-part::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 3px; background: var(--part); }
+.waste .facts > div { padding: 17px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-bar i { transition: none; }
+}
+@media (max-width: 1100px) {
+  .cut-desk { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .cut-desk header, .cut-foot { flex-direction: column; align-items: stretch; }
+  .cut-tools { justify-content: space-between; flex-wrap: wrap; }
+  .piece-bar { flex-wrap: wrap; }
+  .piece-bar p { width: 100%; }
+  .piece-bar .field { flex: 1 1 130px; }
+}

@@ -1,0 +1,173 @@
+/* The public site. Same colors as the office; the stone is the only thing with a color of its own. */
+
+.site {
+  --frame: #f3f5f5;
+  --soft: #f9fafa;
+  --line: #e8ebea;
+  --line-strong: #dde1df;
+  --ink: #131715;
+  --ink-2: #434a47;
+  --ink-3: #66706b;
+  --accent: #087a49;
+  --edge: max(28px, calc((100vw - 1384px) / 2));
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  color: var(--ink);
+}
+.site main { flex: 1; }
+.site h1 { font-size: 44px; line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+.site h2 { font-size: 34px; line-height: 1.12; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+.site .btn-primary:not(:disabled) { border-color: var(--accent); background: var(--accent); }
+.site .btn-primary:hover:not(:disabled) { background: #06653c; }
+.site .segmented { background: #eceeed; }
+.btn-large { height: 48px; padding: 0 20px; border-radius: 11px; }
+
+.site-head { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--edge); }
+.site-name { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; text-decoration: none; }
+.site-name i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #069a5a; color: #fff; }
+.site-head nav { display: flex; gap: 28px; }
+.site-head nav a { color: var(--ink-2); text-decoration: none; }
+.site-head nav a:hover { color: var(--ink); }
+.site-foot { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 28px; padding: 24px var(--edge) 32px; font-size: 14px; color: var(--ink-3); }
+.site-foot details { flex: 1; }
+.site-foot summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.site-foot details p { max-width: 80ch; padding-top: 8px; }
+
+/* Something to open when it is wanted. */
+.more summary { display: flex; align-items: center; justify-content: space-between; height: 48px; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ""; width: 7px; height: 7px; margin: 0 4px 4px 0; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.more[open] summary::after { margin-bottom: -4px; rotate: 225deg; }
+
+.total { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.035em; }
+.total small { display: block; padding-top: 4px; font-size: 16px; font-weight: 400; letter-spacing: 0; }
+
+/* ---------- The counter from above ---------- */
+.kitchen { --tall: 460px; position: relative; width: min(100%, calc(var(--tall) * var(--ratio))); }
+.kitchen > svg { display: block; width: 100%; filter: drop-shadow(0 1px 1px rgb(19 23 21 / 0.25)) drop-shadow(0 18px 24px rgb(19 23 21 / 0.16)); }
+.kitchen-edge { fill: none; stroke: rgb(19 23 21 / 0.4); vector-effect: non-scaling-stroke; }
+.kitchen-bare { fill: var(--paper); stroke: var(--ink-3); vector-effect: non-scaling-stroke; }
+.kitchen-sink rect { fill: #e3e7e6; stroke: #9aa3a0; vector-effect: non-scaling-stroke; }
+.kitchen-sink circle { fill: #9aa3a0; }
+.kitchen-cooktop rect { fill: #1a1e1d; stroke: #6d7673; vector-effect: non-scaling-stroke; }
+.kitchen-cooktop circle { fill: none; stroke: #6d7673; vector-effect: non-scaling-stroke; }
+.wall-size { position: absolute; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px 0 4px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); color: var(--ink-3); }
+.wall-size:hover, .wall-size:focus-within { border-color: var(--ink-3); }
+.wall-size:has(:invalid) { border-color: var(--bad); }
+.wall-size input { width: 52px; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font-weight: 500; text-align: right; appearance: textfield; }
+.wall-size input::-webkit-inner-spin-button { appearance: none; }
+.wall-size:is([data-side="top"], [data-side="bottom"]) { left: var(--middle); translate: -50% 0; }
+.wall-size:is([data-side="left"], [data-side="right"]) { top: var(--middle); translate: 0 -50%; }
+.wall-size[data-side="top"] { bottom: calc(100% + 14px); }
+.wall-size[data-side="bottom"] { top: calc(100% + 14px); }
+.wall-size[data-side="left"] { right: calc(100% + 14px); }
+.wall-size[data-side="right"] { left: calc(100% + 14px); }
+
+/* ---------- Home ---------- */
+.try-stone { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; min-height: calc(100dvh - 72px); padding: 0 var(--edge) 20px; }
+.try-controls { display: flex; flex-direction: column; padding: 28px 0 12px; }
+.try-controls h1 { padding-bottom: 36px; font-size: 48px; }
+.try-controls .shapes button { gap: 10px; padding-block: 24px 16px; }
+.try-controls .more { margin-top: 8px; }
+.try-price { display: grid; margin-top: auto; padding-top: 24px; }
+.try-price strong { padding: 2px 0 22px; font-size: 60px; line-height: 1.1; font-weight: 500; letter-spacing: -0.045em; }
+.try-floor { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; border-radius: 20px; background: var(--frame); }
+.try-stage { display: grid; place-items: center; padding: 76px 128px 40px; }
+.try-stage .kitchen { --tall: min(500px, 56dvh); }
+.swatches { display: flex; justify-content: safe center; gap: 6px; padding: 4px 20px 20px; overflow-x: auto; }
+.swatches button { flex: none; display: grid; gap: 6px; width: 62px; padding: 3px 0 0; border: 0; background: none; font-size: 14px; color: var(--ink-3); }
+.swatches img { display: block; width: 56px; height: 42px; margin-inline: auto; border-radius: 8px; object-fit: cover; outline: 1px solid var(--line-strong); }
+.swatches button:hover, .swatches [aria-pressed="true"] { color: var(--ink); }
+.swatches [aria-pressed="true"] img { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.remnant { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 88px; align-items: center; padding: 120px var(--edge); scroll-margin-top: 0; }
+.remnant p { padding: 14px 0 28px; font-size: 18px; color: var(--ink-2); }
+
+/* ---------- All stones that fit ---------- */
+.finder { padding: 28px var(--edge) 72px; }
+.finder-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 32px; }
+.finder-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 28px; }
+.finder-filters select { height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); }
+.finder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.finder > .more { max-width: 640px; margin-top: 48px; }
+.finder .more li { padding: 8px 0; color: var(--ink-2); }
+.finder .more b { padding-right: 8px; color: var(--ink); }
+.finder-empty { padding: 24px 0; }
+.site .drawer h2 { font-size: 22px; letter-spacing: -0.015em; }
+.site .drawer .bad { padding-top: 16px; }
+
+.stone-card { display: grid; grid-template-columns: 1fr auto; align-content: start; font-size: 18px; text-decoration: none; }
+.stone-card b { font-weight: 500; }
+.stone-card small { grid-column: 1 / -1; padding-top: 2px; font-size: 16px; }
+.slab-thumb { display: block; grid-column: 1 / -1; width: 100%; margin-bottom: 14px; }
+.slab-thumb-cut { fill: none; stroke: #fff; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.slab-thumb-pieces { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.slab-thumb-edge { fill: none; stroke: var(--line-strong); vector-effect: non-scaling-stroke; }
+.stone-card:hover .slab-thumb-pieces { stroke: var(--accent); stroke-width: 3; }
+
+/* ---------- One slab ---------- */
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-3); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.stone-view { padding: 16px var(--edge) 72px; }
+.stone-view-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(100% - 388px); padding: 14px 0 28px; }
+.stone-view-body { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 64px; align-items: start; }
+.stone-view-slab { display: grid; gap: 28px; min-width: 0; }
+.stone-view-slab[data-view="stone"] .slab-faded { fill: none; }
+.stone-view-slab[data-view="kitchen"] { place-items: center; min-height: 560px; padding: 40px; border-radius: 20px; background: var(--frame); }
+.stone-view-body aside { display: grid; gap: 12px; }
+.stone-view-body aside .total { padding-bottom: 16px; }
+.stone-misfit { font-size: 19px; }
+.stone-details { padding-top: 16px; }
+
+/* ---------- Quote ---------- */
+.quote-page { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 96px; align-items: start; padding: 16px var(--edge) 72px; }
+.quote-page h1 { padding: 14px 0 28px; }
+.quote-page section > p { padding-bottom: 14px; font-size: 18px; }
+.quote-page .btn { justify-self: start; margin-top: 8px; }
+.quote-page .field :is(input, select) { height: 46px; }
+.quote-page aside { display: grid; justify-items: center; gap: 40px; padding: 48px; border-radius: 20px; background: var(--frame); }
+.quote-page .kitchen { --tall: 380px; }
+.quote-sum { display: flex; align-items: end; justify-content: space-between; gap: 24px; width: 100%; font-size: 19px; }
+.quote-sum small { display: block; padding-top: 4px; font-size: 16px; }
+.quote-sum .total { text-align: right; }
+
+.not-found { display: grid; justify-items: center; gap: 28px; padding: 22vh var(--edge) 0; text-align: center; }
+
+@media (max-width: 860px) {
+  .site { --edge: 18px; }
+  .site h1 { font-size: 32px; }
+  .site h2 { font-size: 28px; }
+  .site-head { height: 60px; }
+  .site-head nav { gap: 18px; }
+  .site-foot details { flex-basis: 100%; order: 1; }
+
+  /* The stone comes first, the shape and the price right after it. */
+  .try-stone { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding: 0 18px 28px; }
+  .try-controls { display: contents; }
+  .try-controls h1 { padding: 8px 0 16px; font-size: 32px; }
+  .try-controls .shapes button { padding-block: 12px 9px; }
+  .try-floor { order: 1; }
+  .try-price { order: 2; margin: 0; padding-top: 18px; }
+  .try-price strong { padding-bottom: 14px; font-size: 48px; }
+  .try-stone .shapes { order: 3; margin-top: 28px; }
+  .try-controls .more { order: 4; }
+  .try-stage { min-height: 286px; padding: 64px 20px 28px; }
+  .try-stage:has([data-side="right"]) { padding-right: 104px; }
+  .try-stage:has([data-side="left"]) { padding-left: 104px; }
+  .try-stage:has([data-side="bottom"]) { padding-bottom: 68px; }
+  .wall-size[data-side="left"], .wall-size[data-side="right"] { margin-inline: -6px; }
+  .swatches { justify-content: start; padding: 4px 14px 14px; }
+
+  .remnant, .finder-grid, .stone-view-body, .quote-page { grid-template-columns: minmax(0, 1fr); }
+  .remnant { gap: 28px; padding-block: 56px; }
+  .finder { padding-top: 12px; }
+  .finder-head { padding-bottom: 24px; }
+  .finder-grid { gap: 32px; }
+  .stone-view-head { max-width: none; }
+  .stone-view-body { gap: 28px; }
+  .stone-view-slab[data-view="kitchen"] { min-height: 0; padding: 28px 20px; }
+  .quote-page { gap: 32px; }
+  .quote-page aside { gap: 28px; padding: 28px 20px 20px; }
+}

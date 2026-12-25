@@ -1,0 +1,52 @@
+/* Six racks as groups of columns, and the chosen slab below them. */
+
+.yard { display: grid; gap: 16px; }
+.yard .is-free { background: #e0f2e9; }
+.yard .is-held { background: #a8d9c0; }
+.yard .is-booked { background: var(--green); }
+.yard .is-act { background: var(--bad); }
+.yard .segmented i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; }
+/* The pale swatch needs an edge on the gray filter. */
+.yard .segmented .is-free { box-shadow: inset 0 0 0 1px #8fcdae; }
+
+.racks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 44px; margin-top: 22px; }
+.rack h2 { display: flex; align-items: baseline; justify-content: space-between; font-size: 17px; }
+.rack h2 small { font-size: 15px; font-weight: 400; letter-spacing: 0; }
+.rack > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 8px; }
+.rack button { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: clamp(150px, (100dvh - 486px) / 2, 240px); padding: 0; border: 0; background: none; }
+/* The longest slab leaves room for the lot number under it. */
+.rack button i { flex: none; width: 72%; max-width: 34px; height: calc((100% - 29px) * var(--length)); border-radius: 5px 5px 0 0; transition: opacity 160ms; }
+.rack button span { padding: 1px 3px; border-radius: 6px; font-size: 14px; color: var(--ink-3); }
+.rack button:hover span { color: var(--ink); }
+.rack [aria-pressed="true"] span, .rack [aria-pressed="true"]:hover span { background: var(--ink); color: #fff; }
+@media (min-width: 861px) {
+  .rack[data-crowded] button:nth-child(even):not([aria-pressed="true"], :hover) span { visibility: hidden; }
+}
+.rack [data-dim] i { filter: grayscale(1); opacity: 0.2; }
+
+.slab-details { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 48px; min-height: 156px; }
+.slab-details dl { display: flex; gap: 32px; }
+.slab-details dt { color: var(--ink-3); }
+.slab-details dd { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; }
+.slab-details h2 + .bad { color: var(--bad); }
+.slab-actions { display: flex; align-items: flex-end; gap: 10px; }
+.slab-actions .field { width: 156px; }
+.slab-actions .btn, .slab-actions .field input { height: 42px; }
+.slab-details > .bad { grid-column: 1 / -1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rack button i { transition: none; }
+}
+@media (max-width: 1100px) {
+  .racks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slab-details { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .racks { grid-template-columns: minmax(0, 1fr); }
+  .yard .segmented { display: flex; flex-wrap: wrap; }
+  .yard .segmented button { flex: 1 1 auto; height: 38px; }
+  .rack > div { grid-auto-flow: row; grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 12px; }
+  .rack button { height: 130px; }
+  .slab-actions { flex-wrap: wrap; }
+  .slab-actions .field, .slab-actions .btn { flex: 1 1 130px; width: auto; }
+}

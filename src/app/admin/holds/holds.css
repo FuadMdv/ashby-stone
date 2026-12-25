@@ -1,0 +1,43 @@
+/* The hold to decide on, and two weeks of holds below it. */
+
+.holds { display: grid; gap: 16px; }
+.hold-open { scroll-margin-top: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.hold-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.hold-actions .btn { height: 46px; padding-inline: 18px; }
+.hold-actions .bad { width: 100%; text-align: right; }
+
+.hold-calendar { overflow: hidden; }
+.hold-calendar .is-hold, .hold-line strong { background: var(--green); }
+.hold-calendar .is-more, .hold-line em { background: #cfe9dc; }
+.hold-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; height: clamp(60px, (100dvh - 292px) / 8, 84px); padding: 0 28px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+button.hold-row:hover { background: var(--soft); }
+.hold-row[aria-pressed="true"], .hold-row[aria-pressed="true"]:hover { background: #f1f8f5; }
+.hold-row > span:last-child { text-align: right; white-space: nowrap; }
+.hold-who b { display: block; font-weight: 500; }
+.hold-who small { font-size: 15px; }
+
+.hold-line { position: relative; align-self: stretch; }
+.hold-line i { position: absolute; inset-block: 0; border-left: 1px solid var(--line); }
+.hold-line i[data-closed] { background: rgb(19 23 21 / 0.035); }
+.hold-line i[data-today] { background: rgb(6 154 90 / 0.09); }
+.hold-line strong, .hold-line em { position: absolute; top: calc(50% - 12px); height: 24px; border-radius: 6px; }
+.hold-line strong { transition: width 200ms; }
+
+.hold-days { height: 48px; border-top: 0; }
+.hold-days > div { position: relative; height: 22px; }
+.hold-days span { position: absolute; text-align: center; font-size: 15px; color: var(--ink-3); }
+.hold-days [data-today] { font-weight: 550; color: var(--accent); }
+.hold-days p { font-size: 15px; color: var(--ink-3); white-space: nowrap; }
+.hold-days p i { display: inline-block; width: 11px; height: 11px; margin: 0 7px 0 14px; border-radius: 3px; }
+.hold-days p i:first-child { margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-line strong { transition: none; }
+}
+@media (max-width: 860px) {
+  .hold-open { display: grid; }
+  .hold-actions .btn { flex: 1 1 100%; }
+  .hold-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; height: auto; padding: 14px 18px; }
+  .hold-line { grid-area: 2 / 1 / 3 / 3; height: 26px; }
+  .hold-days > div { display: none; }
+}

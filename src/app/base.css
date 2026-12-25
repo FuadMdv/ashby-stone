@@ -1,0 +1,89 @@
+/* Shared by the public site and the office: tokens, page head, controls.
+   The office changes the tokens for itself in admin/shell.css. */
+
+@font-face { font-family: "Inter Tight"; src: url("/fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --frame: #f4f4f3;         /* quiet ground of a control */
+  --paper: #ffffff;
+  --soft: #fafaf9;          /* hovered control */
+  --line: #e8e8e6;
+  --line-strong: #d9d9d6;
+
+  --ink: #171719;
+  --ink-2: #55555a;
+  --ink-3: #6f6f75;
+  --context: #dadad7;       /* bars and lines that are only there to compare with */
+
+  --accent: #0e7c86;        /* the one thing to look at */
+  --good: #15803d;          /* money gained, done */
+  --bad: #c0271d;           /* late, lost, blocked */
+
+  --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+b, h2, h3 { font-weight: 550; }
+small { font-size: 14px; color: var(--ink-3); }
+svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.6; }
+:focus-visible { outline: 2px solid var(--ink-3); outline-offset: 2px; }
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.accent { color: var(--accent); }
+.quiet { color: var(--ink-3); }
+
+/* ---------- Page ---------- */
+
+.search { display: flex; align-items: center; gap: 9px; width: 280px; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--frame); color: var(--ink-3); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); }
+.search:focus-within { border-color: var(--ink-3); background: var(--paper); }
+
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.page-head h1 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.022em; }
+.page-head p { margin-top: 3px; color: var(--ink-3); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Controls ---------- */
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); font-weight: 500; white-space: nowrap; text-decoration: none; }
+.btn:hover:not(:disabled) { background: var(--soft); }
+.btn:disabled { color: var(--ink-3); cursor: not-allowed; }
+.btn-primary:not(:disabled) { border-color: var(--ink); background: var(--ink); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #333338; }
+
+.segmented { display: inline-flex; padding: 3px; border-radius: 11px; background: #ebebe9; }
+.segmented button { height: 30px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); }
+.segmented [aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); color: var(--ink); }
+
+/* A labelled input. Problems are said in words under the form. */
+.field { display: grid; gap: 5px; }
+.field > span { font-size: 14px; color: var(--ink-3); }
+.field input, .field select, .field textarea { width: 100%; height: 40px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); }
+.field textarea { height: auto; padding: 11px; resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink-3); }
+.form { display: grid; gap: 14px; }
+
+/* Name on the left, value on the right. */
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: 0; }
+.facts dt { color: var(--ink-3); }
+.facts dd { text-align: right; }
+
+/* Details of one row, opened over the right side of the screen. */
+.drawer { width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); box-shadow: -16px 0 40px rgb(0 0 0 / 0.08); }
+.drawer::backdrop { background: rgb(20 20 22 / 0.18); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.drawer-body { padding: 20px; }
+
+@media (max-width: 860px) {
+  .page-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .page-head .search { flex: 1; width: auto; min-width: 0; }
+  .page-head h1 { font-size: 25px; }
+}

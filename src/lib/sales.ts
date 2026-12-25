@@ -1,0 +1,101 @@
+import { addDays, daysBetween, monthDay, TODAY } from "./clock";
+import type { DraftCounter } from "./ai/reading";
+import { withUsualSizes } from "./draft-counter";
+import { EXAMPLE } from "./ai/example";
+import { recordedDraft } from "./ai/read-message";
+import { jobTitle, layoutPieces } from "./layout";
+import { matchStones } from "./match";
+import type { Quote, QuoteStatus, Stone } from "./types";
+import { findSlab, stoneOf, type YardData } from "./yard";
+
+/** What the home screen shows: money by week, who waits for an answer, and the message Claude has read. */
+
+export type QuoteRow = { number: string; customer: string; job: string; stone: string; lots: string[]; status: QuoteStatus; cents: number; writtenOn: string; measureOn: string | null; waitedDays: number };
+export type Money = { quotedCents: number; wonCents: number; waitingCents: number };
+export type Week = Money & { monday: string; label: string; quotes: QuoteRow[] };
+
+const WEEKS_SHOWN = 16;
+
+export function mondayOf(day: string): string {
+  const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
+  return addDays(day, -((weekday + 6) % 7));
+}
+
+const total = (quotes: Quote[]) => quotes.reduce((sum, quote) => sum + quote.price.totalCents, 0);
+const byStatus = (quotes: Quote[], status: QuoteStatus) => quotes.filter((quote) => quote.status === status);
+
+const moneyOf = (quotes: Quote[]): Money => ({
+  quotedCents: total(quotes),
+  wonCents: total(byStatus(quotes, "Accepted")),
+  waitingCents: total(byStatus(quotes, "New")),
+});
+
+/** Largest first. */
+const toRows = (yard: YardData, quotes: Quote[]) => rowsOf(yard, quotes).sort((a, b) => b.cents - a.cents);
+
+/** Every quote for the list: first the ones that wait, the longest wait on top, then the rest from new to old. */
+export function quoteRows(yard: YardData): QuoteRow[] {
+  const rows = rowsOf(yard, yard.quotes);
+  const waiting = rows.filter((row) => row.status === "New").sort((a, b) => b.waitedDays - a.waitedDays);
+  return [...waiting, ...rows.filter((row) => row.status !== "New")];
+}
+
+function rowsOf(yard: YardData, quotes: Quote[]): QuoteRow[] {
+  return quotes.map((quote) => ({
+      number: quote.number,
+      customer: quote.customer,
+      job: jobTitle(quote.pieces),
+      stone: stoneOf(yard, findSlab(yard, quote.lots[0])!).name,
+      lots: quote.lots,
+      status: quote.status,
+      cents: quote.price.totalCents,
+      writtenOn: monthDay(quote.createdOn),
+      measureOn: quote.measureOn && monthDay(quote.measureOn),
+      waitedDays: daysBetween(quote.createdOn, TODAY),
+    }));
+}
+
+/** A quote counts in the week it was written, and stays there when it is won. So won money is always a part of quoted money. */
+export function salesByWeek(yard: YardData): { weeks: Week[]; all: Money; waiting: QuoteRow[] } {
+  const firstMonday = addDays(mondayOf(TODAY), -7 * (WEEKS_SHOWN - 1));
+  const shown = yard.quotes.filter((quote) => quote.createdOn >= firstMonday);
+  const weeks = Array.from({ length: WEEKS_SHOWN }, (_, i) => {
+    const monday = addDays(firstMonday, 7 * i);
+    const quotes = shown.filter((quote) => mondayOf(quote.createdOn) === monday);
+    return { monday, label: monday === mondayOf(TODAY) ? "This week" : monthDay(monday), ...moneyOf(quotes), quotes: toRows(yard, quotes) };
+  });
+  return { weeks, all: moneyOf(shown), waiting: toRows(yard, byStatus(yard.quotes, "New")) };
+}
+
+export type ReadMessage = {
+  sender: { name: string; company: string };
+  /** The sentence of the message that leaves a size open. */
+  openLine: string;
+  counters: DraftCounter[];
+  stone: Pick<Stone, "name" | "priceSqftCents" | "remnantTier">;
+  isRemnant: boolean;
+  /** Price from the shop's list, with usual sizes in the gaps. */
+  cents: number;
+};
+
+/** The contractor's message with the recorded answer of the model, checked and priced by our own code. Null when no free slab fits. */
+export function readContractorMessage(yard: YardData): ReadMessage | null {
+  const { counters, stoneId } = recordedDraft();
+  const stone = yard.stones.find((s) => s.id === stoneId);
+  if (!stone) return null;
+  const [offer] = matchStones({ ...yard, stones: [stone] }, layoutPieces(counters.map(withUsualSizes))).matches;
+  if (!offer) return null;
+
+  const open = Math.max(0, counters.findIndex((counter) => counter.depth === null));
+  const words = EXAMPLE.reading.counters[open].runs[0].words ?? "";
+  const openLine = EXAMPLE.message.split(/(?<=\.)\s+/).find((sentence) => sentence.includes(words)) ?? "";
+
+  return {
+    sender: EXAMPLE.sender,
+    openLine,
+    counters,
+    stone: { name: stone.name, priceSqftCents: stone.priceSqftCents, remnantTier: stone.remnantTier },
+    isRemnant: offer.best.isRemnant,
+    cents: offer.best.totalCents,
+  };
+}

@@ -1,0 +1,73 @@
+/* The slab to scale, the counter seen from above, its sizes and its price. Used on the site and in the office. */
+
+.slab { min-width: 0; }
+.slab svg { display: block; margin-inline: auto; overflow: visible; }
+.slab text { font: 500 14px var(--sans); fill: var(--ink); user-select: none; }
+.slab-ruler line { stroke: var(--ink-3); stroke-width: 1; }
+.slab-ruler text { font-weight: 400; fill: var(--ink-3); }
+.slab-faded { fill: rgb(255 255 255 / 0.76); }
+.slab-edge { fill: none; stroke: var(--ink-3); }
+.slab-remnant { fill: rgb(14 124 134 / 0.1); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.slab-label rect { fill: var(--paper); }
+.slab-label[data-tone="accent"] text { fill: var(--accent); }
+.slab-seam { stroke: var(--accent); stroke-width: 4; }
+.slab-cutout rect { fill: rgb(255 255 255 / 0.88); stroke: var(--ink); }
+/* The white line is the path of the blade. It keeps pieces apart on black stone, the dark one on white stone. */
+.slab-cut { fill: none; stroke: #fff; stroke-width: 4; }
+.slab-outline { fill: transparent; stroke: var(--ink); stroke-width: 1.5; }
+.slab .slab-piece[data-refused] > .slab-outline { fill: rgb(192 39 29 / 0.25); stroke: var(--bad); }
+
+/* A plain plan, without the photograph. */
+#hatch-waste rect { fill: #f6f8f7; }
+#hatch-waste path { stroke: #d3dad6; stroke-width: 1.5; }
+#hatch-leftover rect { fill: #eef8f3; }
+#hatch-leftover path { stroke: #b4dfca; stroke-width: 3; }
+.slab[data-plain] .slab-faded { fill: url(#hatch-waste); }
+.slab[data-plain] .slab-remnant { fill: url(#hatch-leftover); }
+.slab[data-plain] .slab-edge { stroke: var(--line-strong); }
+.slab[data-plain] .slab-outline { fill: var(--paper); }
+.slab[data-plain] .slab-cut { stroke: none; }
+.slab[data-plain] .slab-piece .slab-label rect { fill: none; }
+.slab[data-plain] .slab-piece .slab-label text { stroke: var(--paper); stroke-width: 5; paint-order: stroke; }
+.slab[data-plain] .slab-piece[data-selected] > .slab-label:last-child rect { fill: var(--ink); }
+.slab[data-plain] .slab-piece[data-selected] > .slab-label:last-child text { stroke: none; }
+.slab[data-plain] .slab-cutout rect { fill: var(--frame); }
+
+.slab[data-editing] .slab-piece { cursor: grab; touch-action: none; outline: 0; }
+.slab[data-editing] .slab-piece:active { cursor: grabbing; }
+.slab[data-editing] .slab-piece:hover > .slab-outline { stroke-width: 2.5; }
+.slab[data-editing] .slab-piece:focus-visible > .slab-outline { stroke-width: 4; }
+.slab-piece[data-selected] > .slab-outline { stroke-width: 3; }
+.slab-piece[data-selected] > .slab-label:last-child rect { fill: var(--ink); }
+.slab-piece[data-selected] > .slab-label:last-child text { fill: #fff; }
+
+.shape-plan { display: block; }
+.shape-plan polygon { fill: #ecebe9; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.shape-plan text { font: 500 14px var(--sans); fill: var(--ink-2); }
+
+/* Shape and sizes of a counter. */
+.counter-fields { display: grid; gap: 16px; }
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.shapes button { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 9px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--paper); color: var(--ink-2); }
+.shapes button:hover { border-color: var(--ink-3); }
+.shapes [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--ink); }
+.shapes [aria-pressed="true"] polygon { fill: var(--accent); stroke: var(--accent); }
+.lengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field[data-missing] input { border-color: var(--bad); }
+.count { display: flex; align-items: center; gap: 6px; }
+.count > span { margin-right: auto; }
+.count .btn { width: 38px; padding: 0; }
+.count b { width: 30px; text-align: center; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 38px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table th { padding: 9px 0; border-top: 1px solid var(--line); font-weight: 450; text-align: left; }
+.price-table th small { padding-left: 12px; }
+.price-table :is(th, td) { vertical-align: baseline; }
+.price-table td { border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.price-table tfoot :is(th, td) { padding: 13px 0 0; border-top-color: var(--ink); font-size: 21px; font-weight: 550; }
+
+@media (max-width: 860px) {
+  .price-table th small { display: block; padding-left: 0; }
+}
