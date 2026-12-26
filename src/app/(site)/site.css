@@ -27,9 +27,10 @@
 .site-head { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--edge); }
 .site-name { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; text-decoration: none; }
 .site-name i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #069a5a; color: #fff; }
-.site-head nav { display: flex; gap: 28px; }
+.site-head nav { display: flex; align-items: center; gap: 28px; }
 .site-head nav a { color: var(--ink-2); text-decoration: none; }
 .site-head nav a:hover { color: var(--ink); }
+.site-head .staff-link { padding: 7px 15px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); }
 .site-foot { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 28px; padding: 24px var(--edge) 32px; font-size: 14px; color: var(--ink-3); }
 .site-foot details { flex: 1; }
 .site-foot summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
@@ -140,7 +141,10 @@
   .site h1 { font-size: 32px; }
   .site h2 { font-size: 28px; }
   .site-head { height: 60px; }
-  .site-head nav { gap: 18px; }
+  .site-head nav { gap: 14px; }
+  .site-head .staff-link { padding: 6px 11px; }
+  /* The remnants are one scroll away on this page. */
+  .site-head nav a[href="/#remnants"] { display: none; }
   .site-foot details { flex-basis: 100%; order: 1; }
 
   /* The stone comes first, the shape and the price right after it. */

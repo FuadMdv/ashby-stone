@@ -12,6 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <nav>
           <Link href="/find">All stones</Link>
           <Link href="/#remnants">Remnants</Link>
+          <Link href="/admin" className="staff-link">Staff</Link>
         </nav>
       </header>
       <main>{children}</main>
