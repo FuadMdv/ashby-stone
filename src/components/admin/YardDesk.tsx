@@ -38,7 +38,7 @@ function Rack({ name, slabs, filter, selected, onSelect }: RackProps) {
             data-dim={!FILTERS[filter].shows(slab) || undefined}
             onClick={() => onSelect(slab.lot)}
           >
-            <i className={`is-${slab.status.state}`} style={{ "--length": slab.widthIn / RACK_LENGTH } as CSSProperties} />
+            <i style={{ "--length": slab.widthIn / RACK_LENGTH, backgroundImage: `url(${slab.stone.photo})` } as CSSProperties}><u className={`is-${slab.status.state}`} /></i>
             <span>{slab.lot.replace("R-", "")}</span>
           </button>
         ))}
@@ -47,7 +47,7 @@ function Rack({ name, slabs, filter, selected, onSelect }: RackProps) {
   );
 }
 
-/** All racks at once, a column for each slab, as tall as the slab is long. The chosen one is told in full below. */
+/** All racks at once, every slab with its own stone, as tall as the slab is long. The strip at its foot says whether it is free. The chosen one is told in full below. */
 export function YardDesk({ slabs, canHold }: { slabs: SlabRow[]; canHold: boolean }) {
   const old = slabs.filter((slab) => slab.isOld);
   const tiedUp = old.reduce((sum, slab) => sum + (slab.costCents ?? 0), 0);

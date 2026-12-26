@@ -1,15 +1,17 @@
 /* The hold to decide on, and two weeks of holds below it. */
 
 .holds { display: grid; gap: 16px; }
-.hold-open { scroll-margin-top: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.hold-open { scroll-margin-top: 80px; display: flex; align-items: center; gap: 20px 26px; }
+.hold-open > i { flex: none; height: 104px; border-radius: 8px; background: var(--line) center / cover; box-shadow: inset 0 0 0 1px rgb(19 23 21 / 0.1); }
+.hold-actions { margin-left: auto; }
 .hold-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .hold-actions .btn { height: 46px; padding-inline: 18px; }
 .hold-actions .bad { width: 100%; text-align: right; }
 
 .hold-calendar { overflow: hidden; }
-.hold-calendar .is-hold, .hold-line strong { background: var(--green); }
-.hold-calendar .is-more, .hold-line em { background: #cfe9dc; }
-.hold-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; height: clamp(60px, (100dvh - 292px) / 8, 84px); padding: 0 28px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.hold-calendar .is-hold { background: var(--ink-3); }
+.hold-calendar .is-more { background: var(--line-strong); }
+.hold-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; height: clamp(60px, (100dvh - 356px) / 8, 84px); padding: 0 28px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 button.hold-row:hover { background: var(--soft); }
 .hold-row[aria-pressed="true"], .hold-row[aria-pressed="true"]:hover { background: #f1f8f5; }
 .hold-row > span:last-child { text-align: right; white-space: nowrap; }
@@ -20,7 +22,8 @@ button.hold-row:hover { background: var(--soft); }
 .hold-line i { position: absolute; inset-block: 0; border-left: 1px solid var(--line); }
 .hold-line i[data-closed] { background: rgb(19 23 21 / 0.035); }
 .hold-line i[data-today] { background: rgb(6 154 90 / 0.09); }
-.hold-line strong, .hold-line em { position: absolute; top: calc(50% - 12px); height: 24px; border-radius: 6px; }
+.hold-line strong, .hold-line em { position: absolute; inset-block: 11px; border-radius: 8px; background: var(--line) center / cover; box-shadow: inset 0 0 0 1px rgb(19 23 21 / 0.14); }
+.hold-line em { opacity: 0.32; }
 .hold-line strong { transition: width 200ms; }
 
 .hold-days { height: 48px; border-top: 0; }
@@ -38,6 +41,9 @@ button.hold-row:hover { background: var(--soft); }
   .hold-open { display: grid; }
   .hold-actions .btn { flex: 1 1 100%; }
   .hold-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; height: auto; padding: 14px 18px; }
-  .hold-line { grid-area: 2 / 1 / 3 / 3; height: 26px; }
+  .hold-line { grid-area: 2 / 1 / 3 / 3; height: 34px; }
+  .hold-line :is(strong, em) { inset-block: 0; }
+  .hold-open > i { width: 100%; height: 120px; aspect-ratio: auto !important; }
+  .hold-actions { margin-left: 0; }
   .hold-days > div { display: none; }
 }

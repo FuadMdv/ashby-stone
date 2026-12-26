@@ -78,6 +78,7 @@ export type HoldRow = {
   id: string;
   lot: string;
   stoneName: string;
+  stonePhoto: string;
   widthIn: number;
   heightIn: number;
   customer: string;
@@ -94,8 +95,9 @@ export function holdRows(yard: YardData, role: Role): HoldRow[] {
     .sort((a, b) => a.lastDay.localeCompare(b.lastDay) || a.placedOn.localeCompare(b.placedOn))
     .map((hold) => {
       const slab = findSlab(yard, hold.lot)!;
+      const stone = stoneOf(yard, slab);
       return {
-        id: hold.id, lot: hold.lot, stoneName: stoneOf(yard, slab).name, widthIn: slab.widthIn, heightIn: slab.heightIn,
+        id: hold.id, lot: hold.lot, stoneName: stone.name, stonePhoto: photo(stone.photoId), widthIn: slab.widthIn, heightIn: slab.heightIn,
         customer: hold.customer, placedOn: hold.placedOn, lastDay: hold.lastDay, extendTo: extendedEnd(hold),
         ...(can(role, "manage-holds") && { email: hold.email }),
       };

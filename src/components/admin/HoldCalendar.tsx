@@ -6,7 +6,7 @@ const DAYS_SHOWN = 14;
 
 type HoldCalendarProps = { holds: HoldRow[]; today: string; openId: string; onOpen: (id: string) => void };
 
-/** Two weeks, a row for each hold. The hatched part is one more extension. */
+/** Two weeks, a row for each hold. The slab itself is the bar, and its pale part is one more extension. */
 export function HoldCalendar({ holds, today, openId, onOpen }: HoldCalendarProps) {
   const firstDay = addDays(today, -DAYS_BEFORE);
   const days = Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(firstDay, i));
@@ -27,8 +27,8 @@ export function HoldCalendar({ holds, today, openId, onOpen }: HoldCalendarProps
           <span className="hold-who"><b>{hold.customer}</b><small>{hold.stoneName}</small></span>
           <span className="hold-line">
             {days.map((day) => <i key={day} data-today={day === today || undefined} data-closed={isSunday(day) || undefined} style={bar(day, day)} />)}
-            {hold.extendTo && <em style={bar(hold.placedOn, hold.extendTo)} />}
-            <strong style={bar(hold.placedOn, hold.lastDay)} />
+            {hold.extendTo && <em style={{ ...bar(hold.placedOn, hold.extendTo), backgroundImage: `url(${hold.stonePhoto})` }} />}
+            <strong style={{ ...bar(hold.placedOn, hold.lastDay), backgroundImage: `url(${hold.stonePhoto})` }} />
           </span>
           <span className={hold.lastDay === today ? "bad" : "quiet"}>{hold.lastDay === today ? "Ends today" : shortDay(hold.lastDay)}</span>
         </button>

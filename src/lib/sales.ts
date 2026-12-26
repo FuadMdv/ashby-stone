@@ -1,3 +1,4 @@
+import { photo } from "./data/stones";
 import { addDays, daysBetween, monthDay, TODAY } from "./clock";
 import type { DraftCounter } from "./ai/reading";
 import { withUsualSizes } from "./draft-counter";
@@ -10,7 +11,7 @@ import { findSlab, stoneOf, type YardData } from "./yard";
 
 /** What the home screen shows: money by week, who waits for an answer, and the message Claude has read. */
 
-export type QuoteRow = { number: string; customer: string; job: string; stone: string; lots: string[]; status: QuoteStatus; cents: number; writtenOn: string; measureOn: string | null; waitedDays: number };
+export type QuoteRow = { number: string; customer: string; job: string; stone: string; stonePhoto: string; lots: string[]; status: QuoteStatus; cents: number; writtenOn: string; measureOn: string | null; waitedDays: number };
 export type Money = { quotedCents: number; wonCents: number; waitingCents: number };
 export type Week = Money & { monday: string; label: string; quotes: QuoteRow[] };
 
@@ -41,18 +42,22 @@ export function quoteRows(yard: YardData): QuoteRow[] {
 }
 
 function rowsOf(yard: YardData, quotes: Quote[]): QuoteRow[] {
-  return quotes.map((quote) => ({
+  return quotes.map((quote) => {
+    const stone = stoneOf(yard, findSlab(yard, quote.lots[0])!);
+    return {
       number: quote.number,
       customer: quote.customer,
       job: jobTitle(quote.pieces),
-      stone: stoneOf(yard, findSlab(yard, quote.lots[0])!).name,
+      stone: stone.name,
+      stonePhoto: photo(stone.photoId),
       lots: quote.lots,
       status: quote.status,
       cents: quote.price.totalCents,
       writtenOn: monthDay(quote.createdOn),
       measureOn: quote.measureOn && monthDay(quote.measureOn),
       waitedDays: daysBetween(quote.createdOn, TODAY),
-    }));
+    };
+  });
 }
 
 /** A quote counts in the week it was written, and stays there when it is won. So won money is always a part of quoted money. */

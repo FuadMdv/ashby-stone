@@ -13,11 +13,11 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 | Office | |
 | --- | --- |
 | Home `/admin` | The size a contractor left out, on a ruler to drag; the price follows. Below, won and quoted money by week, a click on a week shows its quotes. |
-| Yard `/admin/yard` | All racks at once. Each column is a slab, as tall as the slab is long, colored by what happens to it. A click tells the slab in full: hold it, extend, release, open its cut plan. |
+| Yard `/admin/yard` | All racks at once. Each slab shows its own stone and is as tall as it is long; the strip at its foot says what happens to it. A click tells the slab in full: hold it, extend, release, open its cut plan. |
 | Slabs `/admin/slabs` | All stones in a row; for the open one, one slab at large with its facts, and its other pieces at one scale. |
-| Holds `/admin/holds` | The hold to decide on, with extend and release, above all holds on a calendar. |
+| Holds `/admin/holds` | The hold to decide on, with extend and release, above all holds on a calendar, where each bar is the stone itself. |
 | Cut plan `/admin/cuts` | The customer's pieces on the slab. Drag a piece and waste, leftover and money follow. Type a measured size and the plan and price are worked out again. "Mark as cut" puts the leftover on the rack. |
-| Quotes `/admin/quotes` | A list of all quotes, the waiting ones on top with a mark for every day of waiting. One quote is a bill beside a plan of its slab. Accepting it books the slab and creates the job. |
+| Quotes `/admin/quotes` | All quotes, each on its own stone, the waiting ones on top with the days they wait. One quote is a bill beside a plan of its slab. Accepting it books the slab and creates the job. |
 | Read a message `/admin/message` | A contractor's message becomes counters in inches, with questions for what is missing. |
 
 ![Public home](docs/home.png)

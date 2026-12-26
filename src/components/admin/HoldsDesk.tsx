@@ -32,6 +32,7 @@ export function HoldsDesk({ holds, today, canManage }: { holds: HoldRow[]; today
   return (
     <div className="holds">
       <section className="card card-body hold-open" ref={top}>
+        <i style={{ aspectRatio: open.widthIn / open.heightIn, backgroundImage: `url(${open.stonePhoto})` }} />
         <div>
           <h2>{open.customer}&rsquo;s hold ends {open.lastDay === today ? "today" : shortDay(open.lastDay)}</h2>
           <p>{open.stoneName}, lot {open.lot}, {size(open.widthIn, open.heightIn)}. Held since {monthDay(open.placedOn)}.{open.email && ` ${open.email}`}</p>
