@@ -34,7 +34,7 @@ export function TryStone({ initialCounter, initialResult }: TryStoneProps) {
 
   // Coming back to this page should bring back the same kitchen.
   useEffect(() => {
-    if (counter !== initialCounter || stoneId !== FIRST_STONE) window.history.replaceState(null, "", `/?${query}&stone=${stoneId}`);
+    if (counter !== initialCounter || stoneId !== FIRST_STONE) window.history.replaceState(null, "", `/site?${query}&stone=${stoneId}`);
   }, [counter, initialCounter, stoneId, query]);
 
   return (

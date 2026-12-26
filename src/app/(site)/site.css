@@ -144,7 +144,7 @@
   .site-head nav { gap: 14px; }
   .site-head .staff-link { padding: 6px 11px; }
   /* The remnants are one scroll away on this page. */
-  .site-head nav a[href="/#remnants"] { display: none; }
+  .site-head nav a[href="/site#remnants"] { display: none; }
   .site-foot details { flex-basis: 100%; order: 1; }
 
   /* The stone comes first, the shape and the price right after it. */

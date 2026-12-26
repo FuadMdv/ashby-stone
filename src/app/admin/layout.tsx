@@ -1,4 +1,4 @@
-import { FileText, Grid2x2, Hourglass, House, Layers2, MessageSquareText, Scissors } from "lucide-react";
+import { FileText, Globe, Grid2x2, Hourglass, House, Layers2, MessageSquareText, Scissors } from "lucide-react";
 import type { Metadata } from "next";
 import { OfficeShell, type MenuGroup } from "@/components/admin/OfficeShell";
 import { PersonSwitch } from "@/components/admin/PersonSwitch";
@@ -16,6 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin", label: "Home", icon: <House /> },
     { href: "/admin/quotes", label: "Quotes", icon: <FileText />, count: counts.quotes },
     { href: "/admin/message", label: "Messages", icon: <MessageSquareText /> },
+    { href: "/site", label: "Public site", icon: <Globe /> },
   ] };
   const stone: MenuGroup = { title: "Stone", items: [
     { href: "/admin/holds", label: "Holds", icon: <Hourglass />, count: counts.holds },

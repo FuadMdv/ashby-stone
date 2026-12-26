@@ -8,10 +8,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="site">
       <header className="site-head">
-        <Link href="/" className="site-name"><i><Layers /></i>Ashby Stone</Link>
+        <Link href="/site" className="site-name"><i><Layers /></i>Ashby Stone</Link>
         <nav>
           <Link href="/find">All stones</Link>
-          <Link href="/#remnants">Remnants</Link>
+          <Link href="/site#remnants">Remnants</Link>
           <Link href="/admin" className="staff-link">Staff</Link>
         </nav>
       </header>

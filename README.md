@@ -24,7 +24,7 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 
 | Public site | |
 | --- | --- |
-| Home `/` | The visitor's counter from above, in the very stone it would be cut from. Type the wall lengths beside it, tap another stone, and the installed price follows. |
+| Home `/site` | The visitor's counter from above, in the very stone it would be cut from. Type the wall lengths beside it, tap another stone, and the installed price follows. |
 | All stones `/find` | Every stone that fits, all slabs at one scale, each with the pieces drawn on it and the price. Sizes and filters open on demand. |
 | Slab `/stones/[lot]` | The pieces on the slab, the finished counter, or the bare stone. The price opens line by line. A hold keeps the slab for three days. |
 | Quote `/quote` | Four fields beside the counter and its price. The request arrives in the office. |
@@ -33,7 +33,7 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 
 ```
 npm install
-npm run dev         # http://localhost:3000 and /admin
+npm run dev         # http://localhost:3000 opens the office, /site the public site
 npm test            # rules, prices, roles, the database
 npm run eval        # the message reader on recorded answers
 ```
