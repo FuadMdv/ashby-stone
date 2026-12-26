@@ -50,7 +50,7 @@ export function QuotePaper({ quote, stone, plan, jobId }: QuotePaperProps) {
           {plan?.sheets.map((sheet) => (
             <div key={sheet.lot} className="quote-slab">
               <p>Lot {sheet.lot}, {size(sheet.widthIn, sheet.heightIn)}</p>
-              <SlabDrawing sheet={sheet} pieces={plan.pieces} maxHeight={plan.sheets.length > 1 ? 204 : 440} />
+              <SlabDrawing sheet={sheet} pieces={plan.pieces} photo={stone.largePhoto} maxHeight={plan.sheets.length > 1 ? 204 : 440} />
             </div>
           ))}
           <Facts rows={[["Measure", quote.measureOn ? shortDay(quote.measureOn) : "No date yet"], ["Address", quote.street], ["Email", quote.email]]} />

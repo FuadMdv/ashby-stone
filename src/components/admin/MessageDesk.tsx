@@ -24,7 +24,7 @@ type MessageDeskProps = {
   example: string;
   hasKey: boolean;
   stoneNames: Record<string, string>;
-  /** A reading that is already done, when someone comes from the home screen. */
+  /** The reading of the example. */
   initialDraft: MessageDraft | null;
 };
 

@@ -11,13 +11,14 @@ import "./message.css";
 
 export const metadata: Metadata = { title: "Read a message" };
 
-export default async function MessagePage({ searchParams }: { searchParams: Promise<{ from?: string; size?: string }> }) {
-  const [{ from, size }, role] = await Promise.all([searchParams, currentRole()]);
+export default async function MessagePage({ searchParams }: { searchParams: Promise<{ size?: string }> }) {
+  const [{ size }, role] = await Promise.all([searchParams, currentRole()]);
   const canRead = can(role, "manage-quotes");
   // The home screen may already have the missing size.
   const typed = Number(size) || null;
-  const draft = from === "home" ? recordedDraft() : null;
-  const initialDraft = draft && typed ? { ...draft, counters: draft.counters.map((counter) => fillGaps(counter, typed)), questions: [] } : draft;
+  // The example opens already read, so the first thing on the page is what a reading gives.
+  const draft = recordedDraft();
+  const initialDraft = typed ? { ...draft, counters: draft.counters.map((counter) => fillGaps(counter, typed)), questions: [] } : draft;
   return (
     <>
       <PageHead title="Read a message" note="Claude finds the sizes, you check them, and the price comes from our own list." />

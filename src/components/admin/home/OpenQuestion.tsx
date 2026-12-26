@@ -30,7 +30,7 @@ export function OpenQuestion({ read }: { read: ReadMessage }) {
       <div className="question-price">
         <p>Quote in {stone.name}</p>
         <strong aria-live="polite">{price ? wholeDollars(price.totalCents) : "No price"}</strong>
-        <Link className="btn btn-primary" href={`/admin/message?from=home${width ? `&size=${width}` : ""}`}>Open the quote <ArrowRight /></Link>
+        <Link className="btn btn-primary" href={width ? `/admin/message?size=${width}` : "/admin/message"}>Open the quote <ArrowRight /></Link>
       </div>
     </section>
   );

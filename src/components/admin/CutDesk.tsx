@@ -87,6 +87,7 @@ export function CutDesk({ job, stone, slabs, fromRemnant, costSqftCents, canCut,
           <SlabDrawing
             sheet={sheet}
             pieces={cut.plan.pieces}
+            photo={stone.largePhoto}
             maxHeight={460}
             editing={isDone || !canCut ? undefined : { selectedId, onSelect: setSelectedId, onDrag: cut.drag, onDrop: cut.drop, dragged: cut.dragged }}
           />
