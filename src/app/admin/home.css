@@ -4,31 +4,31 @@
 .home h2 { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
 
 /* ---------- The open question ---------- */
-.question { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 48px; padding: 24px 28px 26px; }
-.question h2 { font-size: 22px; }
-/* Icons in front of a title or a job. */
-:is(.question, .money, .waiting) h2 svg { display: inline; margin-right: 9px; color: var(--ink-3); vertical-align: -3px; }
-.waiting small svg { display: inline; margin-right: 7px; vertical-align: -4px; }
-.question p { margin-top: 4px; color: var(--ink-3); }
-.question-price { display: flex; flex-direction: column; }
-.question-price strong { margin-top: 2px; font-size: 44px; line-height: 1.15; font-weight: 500; letter-spacing: -0.04em; }
-.question-price .btn { height: 46px; margin-top: auto; border-color: var(--accent); background: var(--accent); }
+.question { display: grid; grid-template-columns: minmax(0, 1fr) 400px; padding: 12px; }
+.top-scene { container-type: size; position: relative; display: grid; place-items: center; height: 350px; border-radius: 12px; background: #edf0ee; }
+/* The widest top fills the height of the scene, and every other one keeps to the same scale. */
+.top-stone { --inch: calc((100cqh - 72px) / var(--widest)); position: relative; width: calc(var(--length) * var(--inch)); height: calc(var(--width) * var(--inch)); border-radius: 3px; background: var(--context) center / 520px; box-shadow: 0 14px 30px rgb(20 40 30 / 0.18); transition: height 160ms ease-out; }
+.top-stone :is(span, output) { position: absolute; font-weight: 500; white-space: nowrap; }
+.top-stone span { bottom: calc(100% + 6px); left: 50%; color: var(--ink-3); transform: translateX(-50%); }
+.top-stone output { top: 50%; left: calc(100% + 14px); padding: 6px 12px; border-radius: 9px; background: var(--ink); color: #fff; transform: translateY(-50%); }
+.question-side { display: flex; flex-direction: column; padding: 14px 16px 10px 32px; }
+.question h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+.question p { margin-top: 6px; color: var(--ink-3); }
+.question-price { display: grid; gap: 14px; margin-top: auto; }
+.question-price p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; }
+.question-price strong { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
+.question-price .btn { height: 46px; border-color: var(--accent); background: var(--accent); }
 .question-price .btn:hover { background: #06653c; }
+/* Icons in front of a title or a job. */
+:is(.money, .waiting) h2 svg { display: inline; margin-right: 9px; color: var(--ink-3); vertical-align: -3px; }
 
-/* A real range input lies over the strokes, invisible, so dragging and arrow keys both work. */
-.ruler { position: relative; margin-top: 56px; }
-.ruler-strokes { display: flex; justify-content: space-between; height: 76px; }
-.ruler-strokes i { position: relative; width: 3px; height: 34px; border-radius: 2px; background: var(--context); transition: background 120ms; }
-.ruler-strokes [data-half] { height: 22px; }
-.ruler-strokes [data-tall] { height: 46px; }
-.ruler-strokes [data-on] { background: var(--green); }
-.ruler-strokes span { position: absolute; top: 52px; left: 50%; font-size: 15px; font-style: normal; color: var(--ink-3); transform: translateX(-50%); }
-.ruler-strokes i:first-child span { left: 0; transform: none; }
-.ruler-strokes i:last-child span { right: 0; left: auto; transform: none; }
-.ruler input { position: absolute; inset: -44px 0 0; z-index: 1; width: 100%; height: 100px; margin: 0; opacity: 0; cursor: ew-resize; }
-.ruler output { position: absolute; bottom: calc(100% + 8px); left: calc(var(--at) * (100% - 3px) + 1.5px); display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: 9px; background: var(--ink); color: #fff; font-weight: 500; white-space: nowrap; transform: translateX(calc(var(--at) * -100%)); }
-.ruler output small { color: #b9c1bd; font-weight: 400; }
-.ruler input:focus-visible ~ output { box-shadow: 0 0 0 3px rgb(6 154 90 / 0.3); }
+.width-slider { display: grid; gap: 4px; margin: 22px 0; }
+.width-slider span { display: flex; align-items: baseline; justify-content: space-between; }
+.width-slider b { font-weight: 500; }
+.width-slider small { font-size: 15px; }
+.width-slider input { width: 100%; height: 28px; margin: 0; appearance: none; background: linear-gradient(var(--green) 0 0) 0 / var(--at) 6px no-repeat, linear-gradient(var(--line-strong) 0 0) 0 / 100% 6px no-repeat; cursor: ew-resize; }
+.width-slider input::-webkit-slider-thumb { width: 26px; height: 26px; border: 2px solid var(--green); border-radius: 50%; appearance: none; background: var(--paper); }
+.width-slider input::-moz-range-thumb { width: 22px; height: 22px; border: 2px solid var(--green); border-radius: 50%; background: var(--paper); }
 
 /* ---------- Money by week ---------- */
 .desk { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 16px; }
@@ -41,7 +41,7 @@
 .legend { color: var(--ink-3); white-space: nowrap; }
 .legend i { display: inline-block; width: 11px; height: 11px; margin: 0 8px 0 18px; border-radius: 3px; }
 
-.money-chart { position: relative; height: clamp(280px, 100dvh - 506px, 520px); margin-top: 18px; padding: 8px 0 30px 46px; }
+.money-chart { position: relative; height: clamp(240px, 100dvh - 650px, 520px); margin-top: 18px; padding: 8px 0 30px 46px; }
 .money-scale { position: absolute; inset: 8px 0 30px; }
 .money-scale i { position: absolute; inset-inline: 46px 0; border-top: 1px solid var(--line); }
 .money-scale span { position: absolute; right: calc(100% + 12px); top: -11px; font-size: 15px; font-style: normal; color: var(--ink-3); }
@@ -67,28 +67,28 @@
 .waiting { padding: 20px 24px 8px; }
 .waiting header .btn { width: 34px; height: 34px; padding: 0; }
 .waiting ul { margin-top: 10px; }
-.waiting li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 22px 0; border-top: 1px solid var(--line); }
-.waiting li:first-child { border-top: 0; }
+.waiting li { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0 14px; padding: 9px 0; }
+.waiting img { grid-row: span 2; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
 .waiting a { font-weight: 500; text-decoration: none; }
 .waiting a::after { content: ""; position: absolute; inset: 0 -12px; border-radius: 10px; }
 .waiting li:hover a { color: var(--accent); }
 .waiting strong { font-weight: 500; }
-.waiting small { font-size: 15px; }
+.waiting small { grid-column: 2 / -1; font-size: 15px; line-height: 1.35; }
 
 @media (prefers-reduced-motion: reduce) {
   .home * { transition: none; }
 }
 @media (max-width: 1240px) {
-  .question { gap: 32px; }
+  .question { grid-template-columns: minmax(0, 1fr) 340px; }
   .desk { grid-template-columns: minmax(0, 1fr) 320px; }
 }
 @media (max-width: 1000px) {
   .question, .desk { grid-template-columns: minmax(0, 1fr); }
-  .question-price .btn { margin-top: 16px; }
+  .question-side { gap: 0; padding: 20px 8px 6px; }
 }
 @media (max-width: 600px) {
-  .question { gap: 24px; padding: 20px; }
-  .ruler-strokes i { width: 2px; }
+  .top-scene { height: 250px; }
+  .top-stone output { left: 50%; transform: translate(-50%, -50%); }
   .money, .waiting { padding-inline: 18px; }
   .money header { flex-wrap: wrap; }
   .legend i:first-child { margin-left: 0; }

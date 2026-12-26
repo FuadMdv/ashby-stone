@@ -12,7 +12,7 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 
 | Office | |
 | --- | --- |
-| Home `/admin` | The size a contractor left out, on a ruler to drag; the price follows. Below, won and quoted money by week, a click on a week shows its quotes. |
+| Home `/admin` | The size a contractor left out: drag it and the island grows in its own stone, and the price follows. Below, won and quoted money by week, a click on a week shows its quotes. |
 | Yard `/admin/yard` | All racks at once. Each slab shows its own stone and is as tall as it is long; the strip at its foot says what happens to it. A click tells the slab in full: hold it, extend, release, open its cut plan. |
 | Slabs `/admin/slabs` | All stones in a row; for the open one, one slab at large with its facts, and its other pieces at one scale. |
 | Holds `/admin/holds` | The hold to decide on, with extend and release, above all holds on a calendar, where each bar is the stone itself. |

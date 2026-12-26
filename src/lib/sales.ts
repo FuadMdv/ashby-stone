@@ -77,7 +77,7 @@ export type ReadMessage = {
   /** The sentence of the message that leaves a size open. */
   openLine: string;
   counters: DraftCounter[];
-  stone: Pick<Stone, "name" | "priceSqftCents" | "remnantTier">;
+  stone: Pick<Stone, "name" | "photoId" | "priceSqftCents" | "remnantTier">;
   isRemnant: boolean;
   /** Price from the shop's list, with usual sizes in the gaps. */
   cents: number;
@@ -99,7 +99,7 @@ export function readContractorMessage(yard: YardData): ReadMessage | null {
     sender: EXAMPLE.sender,
     openLine,
     counters,
-    stone: { name: stone.name, priceSqftCents: stone.priceSqftCents, remnantTier: stone.remnantTier },
+    stone: { name: stone.name, photoId: stone.photoId, priceSqftCents: stone.priceSqftCents, remnantTier: stone.remnantTier },
     isRemnant: offer.best.isRemnant,
     cents: offer.best.totalCents,
   };
