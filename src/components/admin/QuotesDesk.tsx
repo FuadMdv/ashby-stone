@@ -16,7 +16,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "Closed", label: "Not won" },
 ];
 const SUM_WORDS = { New: "waits for an answer", Accepted: "won", Closed: "not won" };
-const CARDS_AT_FIRST = 12;
+const CARDS_AT_FIRST = 8;
 
 function answerOf({ status, waitedDays }: QuoteRow): string {
   if (status === "Accepted") return "Won";
