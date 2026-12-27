@@ -23,16 +23,14 @@ export function OpenQuestion({ read }: { read: ReadMessage }) {
 
   return (
     <section className="card question">
+      <h2>{info ? `How ${info.depthLabel === "Width" ? "wide" : "deep"} is the ${info.name.toLowerCase()}?` : `${sender.name} is ready for a quote`}</h2>
+      <p>{sender.name}, {sender.company}: “{openLine}”</p>
       <TopInStone photoId={stone.photoId} name={stone.name} lengthIn={shownCounter.runs[0]} widthIn={shownCounter.depth} />
-      <div className="question-side">
-        <h2>{info ? `How ${info.depthLabel === "Width" ? "wide" : "deep"} is the ${info.name.toLowerCase()}?` : `${sender.name} is ready for a quote`}</h2>
-        <p>{sender.name}, {sender.company}: “{openLine}”</p>
-        {info && <WidthSlider value={shown} usual={info.standardDepth} label={`${info.name} ${info.depthLabel.toLowerCase()}`} onChange={setWidth} />}
-        <div className="question-price">
-          <p>Quote in {stone.name}<strong aria-live="polite">{price ? wholeDollars(price.totalCents) : "No price"}</strong></p>
-          <Link className="btn btn-primary" href={width ? `/admin/message?size=${width}` : "/admin/message"}>Open the quote <ArrowRight /></Link>
-        </div>
-      </div>
+      {info && <WidthSlider value={shown} usual={info.standardDepth} label={`${info.name} ${info.depthLabel.toLowerCase()}`} onChange={setWidth} />}
+      <footer>
+        <p><strong aria-live="polite">{price ? wholeDollars(price.totalCents) : "No price"}</strong>in {stone.name}</p>
+        <Link className="btn btn-primary" href={width ? `/admin/message?size=${width}` : "/admin/message"}>Open <ArrowRight /></Link>
+      </footer>
     </section>
   );
 }

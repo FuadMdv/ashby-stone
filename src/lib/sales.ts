@@ -1,5 +1,5 @@
 import { photo } from "./data/stones";
-import { addDays, daysBetween, monthDay, TODAY } from "./clock";
+import { addDays, daysBetween, monthDay, shortDay, TODAY } from "./clock";
 import type { DraftCounter } from "./ai/reading";
 import { withUsualSizes } from "./draft-counter";
 import { EXAMPLE } from "./ai/example";
@@ -7,7 +7,8 @@ import { recordedDraft } from "./ai/read-message";
 import { jobTitle, layoutPieces } from "./layout";
 import { matchStones } from "./match";
 import type { Quote, QuoteStatus, Stone } from "./types";
-import { findSlab, stoneOf, type YardData } from "./yard";
+import { findSlab, freeSlabs, onRacks, stoneOf, type YardData } from "./yard";
+import { isActive } from "./holds";
 
 /** What the home screen shows: money by week, who waits for an answer, and the message Claude has read. */
 
@@ -15,7 +16,7 @@ export type QuoteRow = { number: string; customer: string; job: string; stone: s
 export type Money = { quotedCents: number; wonCents: number; waitingCents: number };
 export type Week = Money & { monday: string; label: string; quotes: QuoteRow[] };
 
-const WEEKS_SHOWN = 16;
+const WEEKS_SHOWN = 8;
 
 export function mondayOf(day: string): string {
   const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
@@ -70,6 +71,25 @@ export function salesByWeek(yard: YardData): { weeks: Week[]; all: Money; waitin
     return { monday, label: monday === mondayOf(TODAY) ? "This week" : monthDay(monday), ...moneyOf(quotes), quotes: toRows(yard, quotes) };
   });
   return { weeks, all: moneyOf(shown), waiting: toRows(yard, byStatus(yard.quotes, "New")) };
+}
+
+export type DayFigures = { wonCents: number; wonJobs: number; holds: number; endToday: number; cuts: number; nextCut: string | null; freeSlabs: number; pieces: number };
+
+/** The four figures of the home screen. */
+export function dayFigures(yard: YardData, weeks: Week[]): DayFigures {
+  const holds = yard.holds.filter((hold) => isActive(hold, TODAY));
+  const cuts = yard.jobs.filter((job) => !job.doneOn).map((job) => job.cutOn).sort();
+  const won = weeks.flatMap((week) => week.quotes).filter((quote) => quote.status === "Accepted");
+  return {
+    wonCents: won.reduce((sum, quote) => sum + quote.cents, 0),
+    wonJobs: won.length,
+    holds: holds.length,
+    endToday: holds.filter((hold) => hold.lastDay === TODAY).length,
+    cuts: cuts.length,
+    nextCut: cuts.length ? shortDay(cuts[0]) : null,
+    freeSlabs: freeSlabs(yard).length,
+    pieces: onRacks(yard).length,
+  };
 }
 
 export type ReadMessage = {

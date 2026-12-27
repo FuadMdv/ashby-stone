@@ -30,7 +30,7 @@
 .to-scale [aria-pressed="true"] i { box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 5px var(--paper); }
 
 @media (max-width: 860px) {
-  .stone-list { grid-auto-columns: 104px; margin-inline: -16px; padding-inline: 16px; }
+  .stone-list { grid-auto-columns: 104px; margin-inline: -12px; padding-inline: 12px; }
   .stone-open { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .to-scale { grid-row: 2; }
 }

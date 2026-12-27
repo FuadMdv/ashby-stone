@@ -39,7 +39,7 @@ npm run eval        # the message reader on recorded answers
 ```
 
 No keys are needed. Data lives in memory and starts fresh when the server does. "Today" is fixed to November 17, 2026.
-In the office you switch person at the bottom of the menu: owner, yard manager or sales. The yard manager sees no quotes and starts at the yard.
+In the office you switch person in the top right corner: owner, yard manager or sales. The yard manager sees no quotes and starts at the yard.
 
 ## How it fits stone
 

@@ -6,7 +6,7 @@
 .job-tabs a:hover { color: var(--ink); }
 .job-tabs [aria-current="page"] { border-color: var(--green); color: var(--ink); font-weight: 500; }
 
-.cut-desk { --above: 192px; display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; }
+.cut-desk { --above: 272px; display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; }
 .cut-desk > .card:first-child { display: flex; flex-direction: column; }
 .cut-desk header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 38px; margin-bottom: 18px; }
 .cut-tools { display: flex; align-items: center; gap: 14px; }

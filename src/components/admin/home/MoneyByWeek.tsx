@@ -21,8 +21,8 @@ export function MoneyByWeek({ weeks, openMonday, onOpen }: MoneyByWeekProps) {
       <div className="money-weeks">
         {weeks.map(({ monday, label, quotedCents, wonCents }, i) => {
           const isOpen = monday === openMonday;
-          // Five names under sixteen weeks: every fourth one, and this week.
-          const isNamed = i % 4 === 0 || i === weeks.length - 1;
+          // Every other week has its name, and this week always.
+          const isNamed = (weeks.length - 1 - i) % 2 === 0;
           return (
             <button
               key={monday}

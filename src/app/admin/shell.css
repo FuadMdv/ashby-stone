@@ -1,14 +1,15 @@
-/* The office: its own colors over the shared ones, the menu on the left, and the card every page can use. */
+/* The office: its own colors over the shared ones, the bar on top, the rail with the pages, and the card every page can use. */
 
 .office {
-  --frame: #f7f8f8;
-  --soft: #f9fafa;
+  --ground: #e9ebea;        /* behind the white cards */
+  --frame: #f3f5f4;
+  --soft: #f6f7f7;
   --line: #e8ebea;
   --line-strong: #dde1df;
 
   --ink: #131715;
   --ink-2: #434a47;
-  --ink-3: #66706b;
+  --ink-3: #5d6762;
   --context: #dfe4e1;
 
   --green: #069a5a;         /* won money and whatever is lit, in shapes */
@@ -18,26 +19,27 @@
   --mono: var(--sans);
 
   display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
   height: 100dvh;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
 }
 
-.card { min-width: 0; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper); box-shadow: 0 1px 2px rgb(19 23 21 / 0.04); }
+.card { min-width: 0; border: 1px solid transparent; border-radius: 22px; background: var(--paper); }
 
 .card-body { padding: 24px 28px; }
 /* The blocks of a page reach down to the end of the screen. A page with a taller head sets --above. */
 @media (min-width: 861px) {
-  .fill { min-height: calc(100dvh - var(--above, 116px)); }
+  .fill { min-height: calc(100dvh - var(--above, 196px)); }
 }
 .card-body h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
 .card-body h2 + p { margin-top: 4px; color: var(--ink-3); }
 
 /* The one thing to do on a page. */
-.office .btn-primary:not(:disabled) { border-color: var(--accent); background: var(--accent); }
-.office .btn-primary:hover:not(:disabled) { background: #06653c; }
-.office .segmented { background: #eceeed; }
+.office .btn { height: 40px; padding: 0 16px; border-radius: 20px; }
+.office .segmented { border-radius: 20px; background: #eceeed; }
+.office .segmented button { border-radius: 16px; }
+.office .search { border-radius: 20px; }
 
 /* A working list: up to five columns, names dark, the rest quiet. */
 .table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -46,44 +48,51 @@
 .table b, .table .num { font-weight: 500; color: var(--ink); }
 .table :is(th, td):last-child { padding-right: 0; text-align: right; }
 
-/* ---------- Menu ---------- */
-.side { display: flex; flex-direction: column; padding: 22px 14px 16px; border-right: 1px solid var(--line); background: var(--frame); overflow-y: auto; }
-.side-top { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
-.brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; text-decoration: none; }
-.brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--green); color: #fff; }
-.menu-button { display: none; }
+/* ---------- Bar and rail ---------- */
+.office-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+.office-bar > * { height: 52px; border-radius: 26px; background: var(--paper); }
+.brand { display: flex; align-items: center; gap: 11px; margin-right: auto; padding: 0 22px 0 7px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; }
+.brand i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #fff; }
+.public-link { display: flex; align-items: center; gap: 9px; padding: 0 20px; text-decoration: none; }
+.public-link:hover { background: var(--soft); }
 
-.side nav section { padding-top: 24px; }
-.side nav h2 { padding: 0 11px 8px; font-size: 14px; font-weight: 450; color: var(--ink-3); }
-.side nav a { display: flex; align-items: center; gap: 12px; height: 42px; margin-bottom: 2px; padding: 0 8px 0 11px; border: 1px solid transparent; border-radius: 10px; color: var(--ink-2); text-decoration: none; }
-.side nav a:hover { color: var(--ink); }
-.side nav [aria-current="page"] { border-color: var(--line-strong); background: var(--paper); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgb(19 23 21 / 0.05); }
-.side nav a span { min-width: 26px; margin-left: auto; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--paper); text-align: center; font-size: 14px; font-weight: 450; }
+.rail { align-self: start; display: grid; gap: 2px; width: 88px; margin: 16px 0 16px 20px; padding: 8px; border-radius: 26px; background: var(--paper); }
+.rail a { display: grid; justify-items: center; gap: 3px; padding: 4px 0 7px; border-radius: 18px; color: var(--ink-3); font-size: 14px; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.rail i { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-style: normal; }
+.rail a:hover { color: var(--ink); }
+.rail a:hover i { background: var(--frame); }
+.rail [aria-current="page"] { color: var(--ink); font-weight: 500; }
+.rail [aria-current="page"] i { background: var(--ink); color: #fff; }
+.rail b { position: absolute; top: -1px; right: -5px; min-width: 22px; padding: 0 5px; border: 2px solid var(--paper); border-radius: 12px; background: var(--green-pale); color: var(--ink); font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; }
 
-.person { position: relative; display: flex; align-items: center; gap: 11px; margin-top: auto; padding: 8px; border-radius: 12px; color: var(--ink-3); font-size: 14px; line-height: 1.35; }
-.person:hover { background: #eef0ef; }
+.person { position: relative; display: flex; align-items: center; gap: 11px; padding: 0 16px 0 7px; color: var(--ink-3); font-size: 14px; line-height: 1.3; }
+.person:hover { background: var(--soft); }
 .person:focus-within:has(:focus-visible) { outline: 2px solid var(--ink-3); }
-.person p { flex: 1; min-width: 0; }
+.person p { white-space: nowrap; }
 .person b { display: block; font-size: 16px; font-weight: 500; color: var(--ink); }
 .person select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .initials { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e3e8e5; color: var(--ink-2); font-style: normal; font-weight: 550; }
 
 /* ---------- Page ---------- */
 .office-main { overflow-y: auto; }
-.page { max-width: 1480px; margin-inline: auto; padding: 18px 24px 16px; }
+.page { max-width: 1480px; margin-inline: auto; padding: 18px 20px 20px 16px; }
 .office .page-head { margin-bottom: 16px; }
 .office .page-head h1 { font-size: 32px; font-weight: 500; letter-spacing: -0.028em; }
 
 @media (max-width: 860px) {
   .office { display: block; height: auto; min-height: 100dvh; }
-  .side { position: sticky; top: 0; z-index: 6; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
-  .side[data-open] { position: fixed; inset: 0; overflow-y: auto; }
-  .side:not([data-open]) nav, .side:not([data-open]) .person { display: none; }
-  .side-top { padding: 0; }
-  .menu-button { display: inline-flex; width: 44px; height: 44px; padding: 0; }
-  .side nav a { height: 46px; }
+  .office-bar { padding: 12px 12px 0; }
+  .public-link { width: 52px; padding: 0 17px; font-size: 0; }
+  .person { padding: 0 7px; }
+  .person > :is(p, svg) { display: none; }
+  /* The row runs over the edge and scrolls. */
+  .rail { position: sticky; top: 8px; z-index: 6; display: flex; gap: 4px; width: auto; margin: 10px 12px 0; padding: 6px; overflow-x: auto; scrollbar-width: none; box-shadow: 0 0 0 8px var(--ground); }
+  .rail a { flex: none; display: flex; align-items: center; gap: 7px; padding: 0 14px 0 2px; border-radius: 20px; font-size: 16px; }
+  .rail a[aria-current="page"] { padding-left: 12px; background: var(--ink); color: #fff; }
+  .rail [aria-current="page"] i { width: auto; height: 40px; }
+  .rail b { display: none; }
   .office-main { overflow: visible; }
-  .page { padding: 20px 16px 32px; }
+  .page { padding: 18px 12px 28px; }
   .card-body { padding: 20px 18px; }
   .office .page-head h1 { font-size: 28px; }
 }

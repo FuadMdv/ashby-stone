@@ -1,38 +1,37 @@
 "use client";
 
-import { ChartColumn, Clock, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useState } from "react";
 import { wholeDollars } from "@/lib/price";
 import type { Money, QuoteRow, Week } from "@/lib/sales";
 import { MoneyByWeek } from "./MoneyByWeek";
-import { QuoteList } from "./QuoteList";
+import { QuoteTable } from "./QuoteTable";
 
-type SalesDeskProps = { weeks: Week[]; all: Money; waiting: QuoteRow[] };
+type SalesDeskProps = { weeks: Week[]; all: Money; quotes: QuoteRow[] };
 
-/** Money by week next to the quotes that wait. A click on a week turns the sum and the list to that week. */
-export function SalesDesk({ weeks, all, waiting }: SalesDeskProps) {
+/** Money by week, and the quotes. A click on a week turns the sum and the table to that week. */
+export function SalesDesk({ weeks, all, quotes }: SalesDeskProps) {
   const [openMonday, setOpenMonday] = useState<string | null>(null);
   const openWeek = weeks.find((week) => week.monday === openMonday);
   const { wonCents, quotedCents } = openWeek ?? all;
   const weekName = openWeek && (openWeek.label === "This week" ? openWeek.label : `Week of ${openWeek.label}`);
+  const close = () => setOpenMonday(null);
 
   return (
-    <div className="desk">
+    <>
       <section className="card money">
         <header>
-          <h2><ChartColumn />Won {weekName ? weekName.replace("Week", "in the week").replace("This", "this") : `in ${weeks.length} weeks`}</h2>
-          <p className="legend"><i className="is-won" />Won<i className="is-quoted" />Quoted, not won</p>
+          <div>
+            <h2>Won and quoted</h2>
+            <p>{wholeDollars(wonCents)} won of {wholeDollars(quotedCents)}</p>
+          </div>
+          {weekName
+            ? <button className="btn" onClick={close} aria-label={`${weekName}. Back to ${weeks.length} weeks`}>{weekName} <X /></button>
+            : <p className="legend"><i className="is-won" />Won<i className="is-quoted" />Not won yet</p>}
         </header>
-        <p className="money-sum"><strong>{wholeDollars(wonCents)}</strong> of {wholeDollars(quotedCents)} quoted</p>
         <MoneyByWeek weeks={weeks} openMonday={openMonday} onOpen={setOpenMonday} />
       </section>
-      <section className="card waiting">
-        <header>
-          <h2><Clock />{weekName ?? "Waiting for an answer"}</h2>
-          {openWeek && <button className="btn" aria-label="Back to waiting quotes" onClick={() => setOpenMonday(null)}><X /></button>}
-        </header>
-        <QuoteList quotes={openWeek?.quotes ?? waiting} />
-      </section>
-    </div>
+      <QuoteTable key={openMonday} title={weekName ?? "Quotes"} quotes={openWeek?.quotes ?? quotes} />
+    </>
   );
 }
