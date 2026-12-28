@@ -1,4 +1,4 @@
-/* The public site. Same colors as the office; the stone is the only thing with a color of its own. */
+/* The public site. The parts of the office, a white bar and white cards on gray with one green price; the stone is the only thing with a color of its own. */
 
 .site {
   --frame: #f3f5f5;
@@ -9,11 +9,12 @@
   --ink-2: #434a47;
   --ink-3: #66706b;
   --accent: #087a49;
-  --edge: max(28px, calc((100vw - 1384px) / 2));
+  --edge: max(20px, calc((100vw - 1480px) / 2));
 
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  background: #e9ebea;
   color: var(--ink);
 }
 .site main { flex: 1; }
@@ -22,16 +23,17 @@
 .site .btn-primary:not(:disabled) { border-color: var(--accent); background: var(--accent); }
 .site .btn-primary:hover:not(:disabled) { background: #06653c; }
 .site .segmented { background: #eceeed; }
-.btn-large { height: 48px; padding: 0 20px; border-radius: 11px; }
+.site .btn { border-radius: 24px; }
+.btn-large { height: 48px; padding: 0 22px; }
 
-.site-head { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--edge); }
-.site-name { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; text-decoration: none; }
-.site-name i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #069a5a; color: #fff; }
-.site-head nav { display: flex; align-items: center; gap: 28px; }
-.site-head nav a { color: var(--ink-2); text-decoration: none; }
-.site-head nav a:hover { color: var(--ink); }
-.site-head .staff-link { padding: 7px 15px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); }
-.site-foot { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 28px; padding: 24px var(--edge) 32px; font-size: 14px; color: var(--ink-3); }
+.site-head { display: flex; align-items: center; gap: 10px; padding: 16px var(--edge) 0; }
+.site-name, .site-head nav a { display: flex; align-items: center; height: 52px; border-radius: 26px; background: var(--paper); text-decoration: none; white-space: nowrap; }
+.site-name { gap: 11px; margin-right: auto; padding: 0 22px 0 7px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; }
+.site-name i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #069a5a; color: #fff; }
+.site-head nav { display: flex; gap: 10px; }
+.site-head nav a { gap: 9px; padding: 0 20px; }
+.site-head nav a:hover { background: var(--soft); }
+.site-foot { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 28px; padding: 22px calc(var(--edge) + 8px) 26px; font-size: 15px; color: var(--ink-2); }
 .site-foot details { flex: 1; }
 .site-foot summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
 .site-foot details p { max-width: 80ch; padding-top: 8px; }
@@ -42,8 +44,12 @@
 .more summary::after { content: ""; width: 7px; height: 7px; margin: 0 4px 4px 0; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 .more[open] summary::after { margin-bottom: -4px; rotate: 225deg; }
 
-.total { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.035em; }
-.total small { display: block; padding-top: 4px; font-size: 16px; font-weight: 400; letter-spacing: 0; }
+/* The price, in white on green. The button on it is white. */
+.total { font-size: 52px; line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; }
+.total small { display: block; padding-top: 6px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: inherit; }
+.try-price, .stone-view-body aside, .quote-sum { padding: 20px 22px 22px; border-radius: 20px; background: var(--accent); color: #fff; }
+.site :is(.try-price, .stone-view-body aside) > .btn { border-color: transparent; background: #fff; color: var(--ink); }
+.site :is(.try-price, .stone-view-body aside) .bad { color: inherit; }
 
 /* ---------- The counter from above ---------- */
 .kitchen { --tall: 460px; position: relative; width: min(100%, calc(var(--tall) * var(--ratio))); }
@@ -67,39 +73,39 @@
 .wall-size[data-side="right"] { left: calc(100% + 14px); }
 
 /* ---------- Home ---------- */
-.try-stone { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; min-height: calc(100dvh - 72px); padding: 0 var(--edge) 20px; }
-.try-controls { display: flex; flex-direction: column; padding: 28px 0 12px; }
-.try-controls h1 { padding-bottom: 36px; font-size: 48px; }
-.try-controls .shapes button { gap: 10px; padding-block: 24px 16px; }
-.try-controls .more { margin-top: 8px; }
-.try-price { display: grid; margin-top: auto; padding-top: 24px; }
-.try-price strong { padding: 2px 0 22px; font-size: 60px; line-height: 1.1; font-weight: 500; letter-spacing: -0.045em; }
-.try-floor { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; border-radius: 20px; background: var(--frame); }
+.try-stone { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 14px; min-height: calc(100dvh - 68px); padding: 14px var(--edge) 0; }
+.try-controls { display: flex; flex-direction: column; padding: 8px; border-radius: 26px; background: var(--paper); }
+.try-controls h1 { padding: 20px 14px 26px; font-size: 42px; }
+.try-controls .shapes { margin-inline: 14px; }
+.try-controls .shapes button { gap: 10px; padding-block: 24px 16px; border-radius: 14px; }
+.try-controls .more { margin: 8px 14px; }
+.try-price { display: grid; gap: 24px; margin-top: auto; }
+.try-floor { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; padding: 6px; border-radius: 26px; background: #f6f7f7; }
 .try-stage { display: grid; place-items: center; padding: 76px 128px 40px; }
 .try-stage .kitchen { --tall: min(500px, 56dvh); }
-.swatches { display: flex; justify-content: safe center; gap: 6px; padding: 4px 20px 20px; overflow-x: auto; }
-.swatches button { flex: none; display: grid; gap: 6px; width: 62px; padding: 3px 0 0; border: 0; background: none; font-size: 14px; color: var(--ink-3); }
-.swatches img { display: block; width: 56px; height: 42px; margin-inline: auto; border-radius: 8px; object-fit: cover; outline: 1px solid var(--line-strong); }
+.swatches { display: flex; justify-content: safe center; gap: 4px; padding: 10px; border-radius: 20px; background: var(--paper); overflow-x: auto; }
+.swatches button { flex: 1 0 66px; display: grid; gap: 5px; max-width: 86px; padding: 4px 4px 6px; border: 0; border-radius: 12px; background: none; font-size: 14px; color: var(--ink-3); }
+.swatches img { display: block; width: 100%; height: 44px; border-radius: 9px; object-fit: cover; }
 .swatches button:hover, .swatches [aria-pressed="true"] { color: var(--ink); }
-.swatches [aria-pressed="true"] img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.swatches [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
 
-.remnant { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 88px; align-items: center; padding: 120px var(--edge); scroll-margin-top: 0; }
+.remnant { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 64px; align-items: center; margin: 14px var(--edge) 0; padding: 56px; border-radius: 26px; background: var(--paper); scroll-margin-top: 14px; }
 .remnant p { padding: 14px 0 28px; font-size: 18px; color: var(--ink-2); }
 
 /* ---------- All stones that fit ---------- */
-.finder { padding: 28px var(--edge) 72px; }
-.finder-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 32px; }
-.finder-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 28px; }
-.finder-filters select { height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); }
-.finder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
-.finder > .more { max-width: 640px; margin-top: 48px; }
+.finder { padding: 26px var(--edge) 14px; }
+.finder-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; }
+.finder-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 20px; }
+.finder-filters select { height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--paper); }
+.finder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.finder > .more { margin-top: 14px; padding: 8px 22px; border-radius: 22px; background: var(--paper); }
 .finder .more li { padding: 8px 0; color: var(--ink-2); }
 .finder .more b { padding-right: 8px; color: var(--ink); }
 .finder-empty { padding: 24px 0; }
 .site .drawer h2 { font-size: 22px; letter-spacing: -0.015em; }
 .site .drawer .bad { padding-top: 16px; }
 
-.stone-card { display: grid; grid-template-columns: 1fr auto; align-content: start; font-size: 18px; text-decoration: none; }
+.stone-card { display: grid; grid-template-columns: 1fr auto; align-content: start; padding: 16px 18px 18px; border-radius: 22px; background: var(--paper); font-size: 18px; text-decoration: none; }
 .stone-card b { font-weight: 500; }
 .stone-card small { grid-column: 1 / -1; padding-top: 2px; font-size: 16px; }
 .slab-thumb { display: block; grid-column: 1 / -1; width: 100%; margin-bottom: 14px; }
@@ -109,69 +115,76 @@
 .stone-card:hover .slab-thumb-pieces { stroke: var(--accent); stroke-width: 3; }
 
 /* ---------- One slab ---------- */
-.back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-3); text-decoration: none; }
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); text-decoration: none; }
 .back:hover { color: var(--ink); }
-.stone-view { padding: 16px var(--edge) 72px; }
-.stone-view-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(100% - 388px); padding: 14px 0 28px; }
-.stone-view-body { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 64px; align-items: start; }
-.stone-view-slab { display: grid; gap: 28px; min-width: 0; }
+.stone-view { padding: 22px var(--edge) 14px; }
+.stone-view-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(100% - 374px); padding: 10px 0 16px; }
+.stone-view-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+.stone-view-slab { display: grid; gap: 28px; min-width: 0; padding: 26px 28px 28px; border-radius: 26px; background: var(--paper); }
 .stone-view-slab[data-view="stone"] .slab-faded { fill: none; }
-.stone-view-slab[data-view="kitchen"] { place-items: center; min-height: 560px; padding: 40px; border-radius: 20px; background: var(--frame); }
-.stone-view-body aside { display: grid; gap: 12px; }
-.stone-view-body aside .total { padding-bottom: 16px; }
+.stone-view-slab[data-view="kitchen"] { place-items: center; min-height: 560px; padding: 40px; }
+.stone-view-body aside { display: grid; gap: 10px; }
+.stone-view-body aside .total { padding-bottom: 22px; }
 .stone-misfit { font-size: 19px; }
-.stone-details { padding-top: 16px; }
+.stone-view-body aside .good { color: inherit; }
+.stone-view-body aside .field > span { color: #fff; }
+.stone-view-body aside .field input { color: var(--ink); }
+/* The details are a white card that closes the green one. */
+.stone-details { margin: 12px -16px -16px; padding: 6px 16px; border-radius: 14px; background: var(--paper); color: var(--ink); }
 
 /* ---------- Quote ---------- */
-.quote-page { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 96px; align-items: start; padding: 16px var(--edge) 72px; }
+.quote-page { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 14px; padding: 14px var(--edge) 0; }
+.quote-page > section { padding: 28px 30px 30px; border-radius: 26px; background: var(--paper); }
 .quote-page h1 { padding: 14px 0 28px; }
 .quote-page section > p { padding-bottom: 14px; font-size: 18px; }
 .quote-page .btn { justify-self: start; margin-top: 8px; }
 .quote-page .field :is(input, select) { height: 46px; }
-.quote-page aside { display: grid; justify-items: center; gap: 40px; padding: 48px; border-radius: 20px; background: var(--frame); }
+.quote-page aside { display: grid; justify-items: center; grid-template-rows: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 40px 8px 8px; border-radius: 26px; background: #f6f7f7; }
 .quote-page .kitchen { --tall: 380px; }
 .quote-sum { display: flex; align-items: end; justify-content: space-between; gap: 24px; width: 100%; font-size: 19px; }
-.quote-sum small { display: block; padding-top: 4px; font-size: 16px; }
+.quote-sum small { display: block; padding-top: 4px; font-size: 16px; color: inherit; }
 .quote-sum .total { text-align: right; }
 
 .not-found { display: grid; justify-items: center; gap: 28px; padding: 22vh var(--edge) 0; text-align: center; }
 
 @media (max-width: 860px) {
-  .site { --edge: 18px; }
+  .site { --edge: 12px; }
   .site h1 { font-size: 32px; }
   .site h2 { font-size: 28px; }
-  .site-head { height: 60px; }
-  .site-head nav { gap: 14px; }
-  .site-head .staff-link { padding: 6px 11px; }
+  .site-head { gap: 6px; padding-top: 12px; }
+  .site-name { padding-right: 16px; }
+  .site-head nav { gap: 6px; }
+  .site-head nav a { padding: 0 16px; }
+  .site-head nav .lucide { display: none; }
   /* The remnants are one scroll away on this page. */
   .site-head nav a[href="/site#remnants"] { display: none; }
   .site-foot details { flex-basis: 100%; order: 1; }
 
-  /* The stone comes first, the shape and the price right after it. */
-  .try-stone { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding: 0 18px 28px; }
+  /* The stone comes first, the price and the shape right after it. */
+  .try-stone { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; }
   .try-controls { display: contents; }
-  .try-controls h1 { padding: 8px 0 16px; font-size: 32px; }
+  .try-controls h1 { padding: 12px 6px 6px; font-size: 32px; }
+  .try-controls .shapes { margin: 0; }
   .try-controls .shapes button { padding-block: 12px 9px; }
   .try-floor { order: 1; }
-  .try-price { order: 2; margin: 0; padding-top: 18px; }
-  .try-price strong { padding-bottom: 14px; font-size: 48px; }
-  .try-stone .shapes { order: 3; margin-top: 28px; }
-  .try-controls .more { order: 4; }
-  .try-stage { min-height: 286px; padding: 64px 20px 28px; }
-  .try-stage:has([data-side="right"]) { padding-right: 104px; }
-  .try-stage:has([data-side="left"]) { padding-left: 104px; }
+  .try-price { order: 2; gap: 16px; margin: 0; }
+  .try-stone .shapes { order: 3; padding: 8px; border-radius: 22px; background: var(--paper); }
+  .try-controls .more { order: 4; margin: 0; padding: 4px 18px; border-radius: 22px; background: var(--paper); }
+  .try-stage { min-height: 286px; padding: 64px 14px 28px; }
+  .try-stage:has([data-side="right"]) { padding-right: 98px; }
+  .try-stage:has([data-side="left"]) { padding-left: 98px; }
   .try-stage:has([data-side="bottom"]) { padding-bottom: 68px; }
   .wall-size[data-side="left"], .wall-size[data-side="right"] { margin-inline: -6px; }
-  .swatches { justify-content: start; padding: 4px 14px 14px; }
+  .swatches { justify-content: start; }
 
-  .remnant, .finder-grid, .stone-view-body, .quote-page { grid-template-columns: minmax(0, 1fr); }
-  .remnant { gap: 28px; padding-block: 56px; }
-  .finder { padding-top: 12px; }
-  .finder-head { padding-bottom: 24px; }
-  .finder-grid { gap: 32px; }
+  .remnant, .finder-grid, .stone-view-body, .quote-page { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .remnant { gap: 28px; margin-top: 10px; padding: 26px 20px; }
+  .finder { padding-top: 18px; }
   .stone-view-head { max-width: none; }
-  .stone-view-body { gap: 28px; }
+  .stone-view-slab { padding: 16px 14px; }
   .stone-view-slab[data-view="kitchen"] { min-height: 0; padding: 28px 20px; }
-  .quote-page { gap: 32px; }
-  .quote-page aside { gap: 28px; padding: 28px 20px 20px; }
+  .quote-page > section { padding: 22px 18px; }
+  .quote-page aside { gap: 24px; padding: 28px 6px 6px; }
+  .quote-sum { padding: 16px 18px; }
+  .quote-sum .total { font-size: 38px; }
 }

@@ -1,12 +1,13 @@
 "use client";
 
-import { CalendarPlus, Undo2 } from "lucide-react";
+import { CalendarClock, CalendarPlus, Hourglass, Undo2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { monthDay, shortDay } from "@/lib/clock";
 import { size } from "@/lib/inches";
 import type { HoldRow } from "@/lib/yard";
 import { useSend } from "../useSend";
 import { HoldCalendar } from "./HoldCalendar";
+import { Tile, Tiles } from "./Tiles";
 
 /** One hold with its decision on top, and all of them on a calendar below. A click on a row brings that hold up. */
 export function HoldsDesk({ holds, today, canManage }: { holds: HoldRow[]; today: string; canManage: boolean }) {
@@ -31,20 +32,24 @@ export function HoldsDesk({ holds, today, canManage }: { holds: HoldRow[]; today
 
   return (
     <div className="holds">
-      <section className="card card-body hold-open" ref={top}>
-        <i style={{ aspectRatio: open.widthIn / open.heightIn, backgroundImage: `url(${open.stonePhoto})` }} />
+      <section className="card hold-open" ref={top}>
+        <i style={{ backgroundImage: `url(${open.stonePhoto})` }} />
         <div>
           <h2>{open.customer}&rsquo;s hold ends {open.lastDay === today ? "today" : shortDay(open.lastDay)}</h2>
           <p>{open.stoneName}, lot {open.lot}, {size(open.widthIn, open.heightIn)}. Held since {monthDay(open.placedOn)}.{open.email && ` ${open.email}`}</p>
+          {canManage && (
+            <div className="hold-actions">
+              <button className="btn btn-primary" disabled={isSending || !open.extendTo} onClick={() => change("extend")}><CalendarPlus /> {open.extendTo ? `Keep until ${monthDay(open.extendTo)}` : "No more days"}</button>
+              <button className="btn" disabled={isSending} onClick={() => change("release")}><Undo2 /> Release the slab</button>
+              {problem && <p className="bad" role="alert">{problem}</p>}
+            </div>
+          )}
         </div>
-        {canManage && (
-          <div className="hold-actions">
-            <button className="btn" disabled={isSending} onClick={() => change("release")}><Undo2 /> Release the slab</button>
-            <button className="btn btn-primary" disabled={isSending || !open.extendTo} onClick={() => change("extend")}><CalendarPlus /> {open.extendTo ? `Keep until ${monthDay(open.extendTo)}` : "No more days"}</button>
-            {problem && <p className="bad" role="alert">{problem}</p>}
-          </div>
-        )}
       </section>
+      <Tiles>
+        <Tile isLead icon={<Hourglass />} title="Slabs on hold" value={holds.length}>{new Set(holds.map((hold) => hold.stoneName)).size} stones</Tile>
+        <Tile icon={<CalendarClock />} title="End today" value={holds.filter((hold) => hold.lastDay === today).length}>free tomorrow</Tile>
+      </Tiles>
       <HoldCalendar holds={holds} today={today} openId={open.id} onOpen={showHold} />
     </div>
   );

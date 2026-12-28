@@ -1,12 +1,14 @@
 "use client";
 
-import { CalendarPlus, Hourglass, Scissors, Undo2 } from "lucide-react";
+import { CalendarPlus, CircleDollarSign, Hourglass, Scissors, Undo2, Wallet } from "lucide-react";
 import Link from "next/link";
 import type { FormEvent } from "react";
 import { size, sqft } from "@/lib/inches";
 import { dollars, wholeDollars } from "@/lib/price";
 import type { SlabRow } from "@/lib/yard";
+import { Facts, type FactRow } from "../ui";
 import { useSend } from "../useSend";
+import { Tile, Tiles } from "./Tiles";
 
 /** Where the slab stands with customers, in one sentence. */
 function storyOf({ status, hold, job }: SlabRow): string {
@@ -28,19 +30,23 @@ export function SlabDetails({ slab, canHold }: { slab: SlabRow; canHold: boolean
   };
 
   return (
-    <section className="card card-body slab-details">
-      <div>
-        <h2>{stone.name}, {slab.lot}</h2>
-        <p className={slab.status.state === "act" ? "bad" : undefined}>{storyOf(slab)}</p>
-        <p className="quiet">
-          {stone.kind}, {stone.finish.toLowerCase()}, {stone.thicknessCm} cm, {size(slab.widthIn, slab.heightIn)}, {sqft(slab.widthIn * slab.heightIn)} sq ft.{" "}
-          {slab.daysHere} days here{slab.parentLot && `, cut from slab ${slab.parentLot}`}.
-        </p>
-      </div>
-      <dl>
-        <div><dt>Per sq ft</dt><dd>{dollars(stone.priceSqftCents)}</dd></div>
-        {slab.costCents !== undefined && <div><dt>We paid</dt><dd>{wholeDollars(slab.costCents)}</dd></div>}
-      </dl>
+    <section className="card slab-details">
+      <i style={{ backgroundImage: `url(${stone.photo})` }} />
+      <h2>{stone.name}, {slab.lot}</h2>
+      <p className={slab.status.state === "act" ? "bad" : undefined}>{storyOf(slab)}</p>
+      <Tiles>
+        <Tile isLead icon={<CircleDollarSign />} title="Per sq ft" value={dollars(stone.priceSqftCents)} />
+        {slab.costCents !== undefined && <Tile icon={<Wallet />} title="We paid" value={wholeDollars(slab.costCents)} />}
+      </Tiles>
+      <Facts
+        rows={[
+          ["Stone", `${stone.kind}, ${stone.finish.toLowerCase()}`],
+          ["Size", `${size(slab.widthIn, slab.heightIn)}, ${stone.thicknessCm} cm`],
+          ["Area", `${sqft(slab.widthIn * slab.heightIn)} sq ft`],
+          ["In the yard", `${slab.daysHere} days`],
+          ...(slab.parentLot ? [["Cut from slab", slab.parentLot] as FactRow] : []),
+        ]}
+      />
       {hold && canHold && (
         <div className="slab-actions">
           <button className="btn" disabled={isSending} onClick={() => changeHold("release")}><Undo2 /> Release</button>

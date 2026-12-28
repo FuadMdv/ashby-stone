@@ -123,6 +123,7 @@ export function MessageDesk({ example, hasKey, stoneNames, initialDraft }: Messa
           <div className="offers">
             {offers.map((offer) => (
               <button key={offer.stone.id} type="button" aria-pressed={offer === chosen} disabled={!!savedAs} onClick={() => setChosen(offer)}>
+                <i style={{ backgroundImage: `url(${offer.stone.photo})` }} />
                 <b>{offer.stone.name}</b>
                 <strong>{wholeDollars(offer.best.totalCents)}</strong>
                 <small>{offer.best.isRemnant ? "Remnant" : offer.best.lots.length > 1 ? "Two slabs" : "One slab"}, {offer.best.lots.join(" and ")}</small>

@@ -1,16 +1,18 @@
 "use client";
 
-import { ArrowLeft, Check, Scissors, X } from "lucide-react";
+import { ArrowLeft, Check, CircleDollarSign, Scissors, X } from "lucide-react";
 import Link from "next/link";
 import { monthDay, shortDay } from "@/lib/clock";
 import type { CutPlan } from "@/lib/fit";
 import { size } from "@/lib/inches";
+import { wholeDollars } from "@/lib/price";
 import type { Quote } from "@/lib/types";
 import type { PublicStone } from "@/lib/yard";
 import { PriceTable } from "../PriceTable";
 import { SlabDrawing } from "../SlabDrawing";
 import { Facts, PageHead } from "../ui";
 import { useSend } from "../useSend";
+import { Tile, Tiles } from "./Tiles";
 
 type QuotePaperProps = {
   quote: Pick<Quote, "number" | "customer" | "email" | "street" | "status" | "measureOn" | "createdOn" | "price">;
@@ -19,7 +21,7 @@ type QuotePaperProps = {
   jobId: string | null;
 };
 
-const STATUS_WORDS = { New: "waits for an answer", Accepted: "won", Closed: "not won" };
+const STATUS_WORDS = { New: "Waits for an answer", Accepted: "Won", Closed: "Not won" };
 
 /** One quote: the price line by line like a bill, and beside it the pieces on their slab. */
 export function QuotePaper({ quote, stone, plan, jobId }: QuotePaperProps) {
@@ -28,7 +30,7 @@ export function QuotePaper({ quote, stone, plan, jobId }: QuotePaperProps) {
 
   return (
     <>
-      <PageHead title={quote.customer} note={`${quote.number}, written ${monthDay(quote.createdOn)}, ${STATUS_WORDS[quote.status]}`}>
+      <PageHead title={quote.customer} note={`${quote.number}, written ${monthDay(quote.createdOn)}`}>
         <Link className="btn" href="/admin/quotes"><ArrowLeft /> All quotes</Link>
         {quote.status === "New" && (
           <>
@@ -41,15 +43,22 @@ export function QuotePaper({ quote, stone, plan, jobId }: QuotePaperProps) {
       {problem && <p className="bad quote-problem" role="alert">{problem}</p>}
 
       <div className="quote-paper">
-        <section className="card card-body">
-          <h2>Price</h2>
-          <PriceTable price={quote.price} />
-        </section>
-        <section className="card card-body">
-          <h2>{stone.name}</h2>
+        <div className="quote-bill">
+          <Tiles>
+            <Tile isLead icon={<CircleDollarSign />} title="Total, installed" value={wholeDollars(quote.price.totalCents)}>{STATUS_WORDS[quote.status]}</Tile>
+          </Tiles>
+          <section className="card card-body">
+            <h2>What it is made of</h2>
+            <PriceTable price={quote.price} />
+          </section>
+        </div>
+        <section className="tray quote-sheet">
+          <header>
+            <h2>{stone.name}</h2>
+            <p>{plan?.sheets.map((sheet) => `Lot ${sheet.lot}, ${size(sheet.widthIn, sheet.heightIn)}`).join("; ")}</p>
+          </header>
           {plan?.sheets.map((sheet) => (
             <div key={sheet.lot} className="quote-slab">
-              <p>Lot {sheet.lot}, {size(sheet.widthIn, sheet.heightIn)}</p>
               <SlabDrawing sheet={sheet} pieces={plan.pieces} photo={stone.largePhoto} maxHeight={plan.sheets.length > 1 ? 204 : 440} />
             </div>
           ))}

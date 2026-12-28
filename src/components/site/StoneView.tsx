@@ -47,7 +47,7 @@ export function StoneView({ offer, counter }: { offer: LotOffer; counter: Counte
           {view === "kitchen" && plan && <KitchenView counter={counter} sheets={plan.sheets} stone={stone} />}
         </div>
 
-        <aside>
+        <aside data-price={price ? true : undefined}>
           {price ? (
             <p className="total">{wholeDollars(price.totalCents)}<small>installed</small></p>
           ) : (

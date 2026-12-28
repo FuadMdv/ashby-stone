@@ -1,21 +1,21 @@
 "use client";
 
-import { MessageSquareText } from "lucide-react";
+import { CircleCheck, CircleX, FileText, Hourglass, MessageSquareText } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { wholeDollars } from "@/lib/price";
 import type { QuoteRow } from "@/lib/sales";
-import { PageHead, Segmented } from "../ui";
+import { PageHead } from "../ui";
+import { Tile, Tiles } from "./Tiles";
 
 type Filter = "all" | QuoteRow["status"];
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "New", label: "Waiting" },
-  { value: "Accepted", label: "Won" },
-  { value: "Closed", label: "Not won" },
+const FILTERS: { value: Filter; title: string; icon: ReactNode }[] = [
+  { value: "all", title: "All quotes", icon: <FileText /> },
+  { value: "New", title: "Waiting for an answer", icon: <Hourglass /> },
+  { value: "Accepted", title: "Won", icon: <CircleCheck /> },
+  { value: "Closed", title: "Not won", icon: <CircleX /> },
 ];
-const SUM_WORDS = { New: "waits for an answer", Accepted: "won", Closed: "not won" };
 const CARDS_AT_FIRST = 8;
 
 function answerOf({ status, waitedDays }: QuoteRow): string {
@@ -30,22 +30,23 @@ export function QuotesDesk({ quotes }: { quotes: QuoteRow[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [showsAll, setShowsAll] = useState(false);
 
-  const found = filter === "all" ? quotes : quotes.filter((quote) => quote.status === filter);
+  const only = (kind: Filter) => (kind === "all" ? quotes : quotes.filter((quote) => quote.status === kind));
+  const found = only(filter);
   const shown = showsAll ? found : found.slice(0, CARDS_AT_FIRST);
-  // Even with all quotes shown, the money to look at is the money that waits.
-  const counted = filter === "all" ? "New" : filter;
-  const sum = quotes.filter((quote) => quote.status === counted).reduce((total, quote) => total + quote.cents, 0);
 
   return (
     <>
       <PageHead title="Quotes" note={`${quotes.length} quotes since August`}>
         <Link className="btn" href="/admin/message"><MessageSquareText /> Quote from a message</Link>
       </PageHead>
-      <section className="card card-body fill quotes">
-        <header>
-          <p><strong>{wholeDollars(sum)}</strong> {SUM_WORDS[counted]}</p>
-          <Segmented label="Show" value={filter} onChange={setFilter} options={FILTERS} />
-        </header>
+      <Tiles isRow>
+        {FILTERS.map(({ value, title, icon }) => (
+          <Tile key={value} icon={icon} title={title} isLead={value === filter} onClick={() => setFilter(value)} value={wholeDollars(only(value).reduce((total, quote) => total + quote.cents, 0))}>
+            {only(value).length} quotes
+          </Tile>
+        ))}
+      </Tiles>
+      <section className="quotes">
         <ul>
           {shown.map((quote) => (
             <li key={quote.number}>

@@ -1,9 +1,11 @@
+import { CircleDollarSign, Trash2 } from "lucide-react";
 import type { CutPlan } from "@/lib/fit";
 import { sqft } from "@/lib/inches";
 import { priceJob, remnantPrice, wholeDollars } from "@/lib/price";
 import type { Piece } from "@/lib/types";
 import type { PublicStone } from "@/lib/yard";
 import { Facts, type FactRow } from "../ui";
+import { Tile, Tiles } from "./Tiles";
 
 type WastePanelProps = {
   plan: CutPlan;
@@ -34,22 +36,22 @@ export function WastePanel({ plan, best, pieces, stone, fromRemnant, costSqftCen
   ];
 
   return (
-    <section className="card card-body waste">
-      <h2>Waste</h2>
-      <strong>{plan.wastePercent}%</strong>
-      <p>
-        {costSqftCents !== null && <>{wholeDollars(waste * costSqftCents)} of stone. </>}
-        {isLooser ? <span className="bad">The best plan wastes {best.wastePercent}%.</span> : best ? "As tight as the best plan." : "The tightest plan found."}
-      </p>
-      <div className="stone-bar" aria-hidden="true">{parts.map(({ kind, share }) => <i key={kind} className={kind} style={{ width: `${(share / plan.area.slab) * 100}%` }} />)}</div>
-      <Facts
-        rows={[
-          ...parts.map(({ name, area, kind }): FactRow => [<span key={kind} className={`stone-part ${kind}`}>{name}</span>, `${area} sq ft`]),
-          ...(worth > 0 ? [["Leftover sells for", wholeDollars(worth)] as FactRow] : []),
-          ["Seams", plan.seams],
-          ...(price ? [["Customer pays", wholeDollars(price.totalCents)] as FactRow] : []),
-        ]}
-      />
-    </section>
+    <div className="waste">
+      <Tiles>
+        {price && <Tile isLead icon={<CircleDollarSign />} title="Customer pays" value={wholeDollars(price.totalCents)}>{plan.seams} {plan.seams === 1 ? "seam" : "seams"}</Tile>}
+        <Tile icon={<Trash2 />} title="Waste" value={`${plan.wastePercent}%`}>{costSqftCents !== null && `${wholeDollars(waste * costSqftCents)} of stone`}</Tile>
+      </Tiles>
+      <section className="card card-body">
+        <h2>Where the slab goes</h2>
+        <p>{isLooser ? <span className="bad">The best plan wastes {best.wastePercent}%.</span> : best ? "As tight as the best plan." : "The tightest plan found."}</p>
+        <div className="stone-bar" aria-hidden="true">{parts.map(({ kind, share }) => <i key={kind} className={kind} style={{ width: `${(share / plan.area.slab) * 100}%` }} />)}</div>
+        <Facts
+          rows={[
+            ...parts.map(({ name, area, kind }): FactRow => [<span key={kind} className={`stone-part ${kind}`}>{name}</span>, `${area} sq ft`]),
+            ...(worth > 0 ? [["Leftover sells for", wholeDollars(worth)] as FactRow] : []),
+          ]}
+        />
+      </section>
+    </div>
   );
 }

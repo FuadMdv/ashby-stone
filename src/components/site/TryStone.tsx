@@ -53,8 +53,7 @@ export function TryStone({ initialCounter, initialResult }: TryStoneProps) {
           {problem && <p className="bad" role="alert">{problem}</p>}
           {chosen ? (
             <>
-              <p>{chosen.stone.name}, installed</p>
-              <strong>{wholeDollars(chosen.best.totalCents)}</strong>
+              <p className="total">{wholeDollars(chosen.best.totalCents)}<small>{chosen.stone.name}, installed</small></p>
               <Link className="btn btn-primary btn-large" href={`/stones/${chosen.best.lots[0]}?${query}`}>See the slab <ArrowRight /></Link>
             </>
           ) : (

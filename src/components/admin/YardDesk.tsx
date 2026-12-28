@@ -19,14 +19,12 @@ type Filter = keyof typeof FILTERS;
 
 /** The longest slab a rack takes, in inches. Every column is drawn to this scale. */
 const RACK_LENGTH = 130;
-/** On a rack with more slabs than this, every second lot number is left out. */
-const LOTS_NAMED = 12;
 
 type RackProps = { name: string; slabs: SlabRow[]; filter: Filter; selected: string; onSelect: (lot: string) => void };
 
 function Rack({ name, slabs, filter, selected, onSelect }: RackProps) {
   return (
-    <section className="rack" data-crowded={slabs.length > LOTS_NAMED || undefined}>
+    <section className="rack">
       <h2>Rack {name}<small>{slabs.every((slab) => slab.isRemnant) ? "Remnants" : `${slabs.length} slabs`}</small></h2>
       <div>
         {slabs.map((slab) => (
@@ -71,7 +69,7 @@ export function YardDesk({ slabs, canHold }: { slabs: SlabRow[]; canHold: boolea
         note={`${slabs.length} pieces on the racks. ${tiedUp > 0 ? `${wholeDollars(tiedUp)} is tied up in ${old.length} old remnants.` : `${old.length} remnants are older than 90 days.`}`}
       />
       <div className="yard">
-        <section className="card card-body">
+        <section className="card yard-racks">
           <Segmented
             label="Show"
             value={filter}

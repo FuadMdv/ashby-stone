@@ -1,12 +1,13 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
+import { CalendarDays, CircleDollarSign, Layers2, Plus, Search, Wallet } from "lucide-react";
 import { useState } from "react";
 import { dollars, wholeDollars } from "@/lib/price";
 import type { PublicStone, SlabRow } from "@/lib/yard";
 import { PageHead } from "../ui";
 import { AddSlab } from "./AddSlab";
 import { SlabRowToScale } from "./SlabRowToScale";
+import { Tile, Tiles } from "./Tiles";
 
 /** Stones in a row on top; below, one slab of the open stone at large, with its other slabs and remnants under it. */
 export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean }) {
@@ -35,7 +36,7 @@ export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean
       </PageHead>
 
       <div className="slabs-desk">
-        <ul className="stone-list">
+        <ul className="tray stone-list">
           {found.map((s) => (
             <li key={s.id}>
               <button type="button" aria-pressed={s.id === stone?.id} onClick={() => setStoneId(s.id)}>
@@ -49,26 +50,28 @@ export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean
         </ul>
 
         {stone && (
-          <section className="card card-body stone-open">
-            <div className="slab-photo">
-              {slab && <i style={{ width: `${(slab.widthIn / longest) * 100}%`, aspectRatio: slab.widthIn / slab.heightIn, backgroundImage: `url(${stone.photo})` }} />}
-            </div>
-            <div className="slab-facts">
-              <h2>{stone.name}</h2>
-              <p>{stone.kind}, {stone.finish.toLowerCase()}, {stone.thicknessCm} cm</p>
-              <p className="slab-price"><strong>{dollars(stone.priceSqftCents)}</strong> per sq ft</p>
+          <div className="stone-open">
+            <section className="tray stone-sheet">
+              <header>
+                <h2>{stone.name}</h2>
+                <p>{stone.kind}, {stone.finish.toLowerCase()}, {stone.thicknessCm} cm</p>
+              </header>
+              <div className="slab-photo">
+                {slab && <i style={{ width: `${(slab.widthIn / longest) * 100}%`, aspectRatio: slab.widthIn / slab.heightIn, backgroundImage: `url(${stone.photo})` }} />}
+              </div>
+              <SlabRowToScale slabs={onRack} openLot={slab?.lot} onOpen={setLot} />
+            </section>
+            <Tiles>
+              <Tile isLead icon={<CircleDollarSign />} title="We sell it for" value={dollars(stone.priceSqftCents)}>per sq ft</Tile>
               {slab && (
-                <dl>
-                  <div><dt>Lot</dt><dd>{slab.lot}</dd></div>
-                  <div><dt>Status</dt><dd className={slab.status.state === "act" ? "bad" : undefined}>{slab.status.word}</dd></div>
-                  <div><dt>Rack</dt><dd>{slab.rack}</dd></div>
-                  <div><dt>Here</dt><dd className={slab.isOld ? "bad" : undefined}>{slab.daysHere} days</dd></div>
-                  {slab.costCents !== undefined && <div><dt>We paid</dt><dd>{wholeDollars(slab.costCents)}</dd></div>}
-                </dl>
+                <>
+                  <Tile icon={<Layers2 />} title={`Lot ${slab.lot}`} value={`Rack ${slab.rack}`}><span className={slab.status.state === "act" ? "bad" : undefined}>{slab.status.word}</span></Tile>
+                  <Tile icon={<CalendarDays />} title="In the yard" value={slab.daysHere}><span className={slab.isOld ? "bad" : undefined}>{slab.isOld ? "days, too long" : "days"}</span></Tile>
+                  {slab.costCents !== undefined && <Tile icon={<Wallet />} title="We paid" value={wholeDollars(slab.costCents)}>for the slab</Tile>}
+                </>
               )}
-            </div>
-            <SlabRowToScale slabs={onRack} openLot={slab?.lot} onOpen={setLot} />
-          </section>
+            </Tiles>
+          </div>
         )}
       </div>
       {isAdding && <AddSlab stones={stones} onClose={() => setIsAdding(false)} />}

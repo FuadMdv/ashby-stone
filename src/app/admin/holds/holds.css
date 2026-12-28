@@ -1,19 +1,23 @@
 /* The hold to decide on, and two weeks of holds below it. */
 
-.holds { display: grid; gap: 16px; }
-.hold-open { scroll-margin-top: 80px; display: flex; align-items: center; gap: 20px 26px; }
-.hold-open > i { flex: none; height: 104px; border-radius: 8px; background: var(--line) center / cover; box-shadow: inset 0 0 0 1px rgb(19 23 21 / 0.1); }
-.hold-actions { margin-left: auto; }
-.hold-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-.hold-actions .btn { height: 46px; padding-inline: 18px; }
-.hold-actions .bad { width: 100%; text-align: right; }
+.holds { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+.hold-open { scroll-margin-top: 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; padding: 6px 22px 6px 6px; }
+.hold-open > i { min-height: 158px; border-radius: 16px; background: var(--line) center / cover; }
+.hold-open > div { align-self: center; padding-block: 12px; }
+.hold-open h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+.hold-open p { margin-top: 4px; color: var(--ink-3); }
+.hold-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hold-actions .btn { height: 44px; border-radius: 22px; }
+.hold-actions .btn:not(.btn-primary) { border-color: transparent; background: var(--frame); }
+.hold-actions .bad { width: 100%; color: var(--bad); }
 
-.hold-calendar { overflow: hidden; }
+.hold-calendar { grid-column: 1 / -1; padding: 14px; }
 .hold-calendar .is-hold { background: var(--ink-3); }
 .hold-calendar .is-more { background: var(--line-strong); }
-.hold-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; height: clamp(60px, (100dvh - 356px) / 8, 84px); padding: 0 28px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.hold-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; height: clamp(60px, (100dvh - 420px) / 8, 84px); padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 button.hold-row:hover { background: var(--soft); }
-.hold-row[aria-pressed="true"], .hold-row[aria-pressed="true"]:hover { background: #f1f8f5; }
+.hold-days + .hold-row { border-top: 0; }
+.hold-row[aria-pressed="true"], .hold-row[aria-pressed="true"]:hover { border-radius: 14px; background: #edf6f1; }
 .hold-row > span:last-child { text-align: right; white-space: nowrap; }
 .hold-who b { display: block; font-weight: 500; }
 .hold-who small { font-size: 15px; }
@@ -26,7 +30,7 @@ button.hold-row:hover { background: var(--soft); }
 .hold-line em { opacity: 0.32; }
 .hold-line strong { transition: width 200ms; }
 
-.hold-days { height: 48px; border-top: 0; }
+.hold-days { height: 38px; margin-bottom: 6px; border-top: 0; border-radius: 12px; background: var(--frame); }
 .hold-days > div { position: relative; height: 22px; }
 .hold-days span { position: absolute; text-align: center; font-size: 15px; color: var(--ink-3); }
 .hold-days [data-today] { font-weight: 550; color: var(--accent); }
@@ -37,13 +41,18 @@ button.hold-row:hover { background: var(--soft); }
 @media (prefers-reduced-motion: reduce) {
   .hold-line strong { transition: none; }
 }
+@media (max-width: 1100px) {
+  .holds { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 860px) {
-  .hold-open { display: grid; }
+  .holds { gap: 10px; }
+  .hold-open { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px; }
+  .hold-open > i { min-height: 120px; }
+  .hold-open > div { padding: 14px 12px 12px; }
   .hold-actions .btn { flex: 1 1 100%; }
-  .hold-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; height: auto; padding: 14px 18px; }
+  .hold-calendar { padding: 6px; }
+  .hold-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; height: auto; padding: 14px 12px; }
   .hold-line { grid-area: 2 / 1 / 3 / 3; height: 34px; }
   .hold-line :is(strong, em) { inset-block: 0; }
-  .hold-open > i { width: 100%; height: 120px; aspect-ratio: auto !important; }
-  .hold-actions { margin-left: 0; }
   .hold-days > div { display: none; }
 }

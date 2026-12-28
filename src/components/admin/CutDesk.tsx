@@ -66,7 +66,7 @@ export function CutDesk({ job, stone, slabs, fromRemnant, costSqftCents, canCut,
 
       {racked.length > 0 && <p className="cut-done">The leftover is back on rack F: {racked.map((r) => `${r.lot}, ${size(r.widthIn, r.heightIn)}`).join("; ")}.</p>}
 
-      <div className="fill cut-desk">
+      <div className="cut-desk">
         <section className="card card-body">
           <header>
             <h2>Slab {sheet.lot}{!canChoose && `, ${size(sheet.widthIn, sheet.heightIn)}`}</h2>

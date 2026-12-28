@@ -1,17 +1,17 @@
 /* The cut plan: jobs for the saw in a row, the slab with its pieces, and where the stone goes. */
 
-.job-tabs { display: flex; gap: 32px; margin-bottom: 20px; border-bottom: 1px solid var(--line-strong); overflow-x: auto; }
-.job-tabs a { padding: 2px 0 11px; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; white-space: nowrap; line-height: 1.35; }
+.job-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 6px; margin-bottom: 18px; padding: 6px; border-radius: 18px; background: #f6f7f7; overflow-x: auto; }
+.job-tabs a { padding: 9px 14px 10px; border-radius: 13px; background: var(--paper); text-decoration: none; white-space: nowrap; line-height: 1.35; }
 .job-tabs small { display: block; }
-.job-tabs a:hover { color: var(--ink); }
-.job-tabs [aria-current="page"] { border-color: var(--green); color: var(--ink); font-weight: 500; }
+.job-tabs a:hover { box-shadow: 0 0 0 1px var(--line-strong); }
+.job-tabs [aria-current="page"], .job-tabs [aria-current="page"]:hover { box-shadow: 0 0 0 2px var(--green); font-weight: 500; }
 
-.cut-desk { --above: 272px; display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; }
-.cut-desk > .card:first-child { display: flex; flex-direction: column; }
+.cut-desk { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; }
+.cut-desk > .card { display: flex; flex-direction: column; padding: 18px 22px 20px; }
 .cut-desk header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 38px; margin-bottom: 18px; }
 .cut-tools { display: flex; align-items: center; gap: 14px; }
 .slab-choice { display: flex; align-items: center; gap: 10px; color: var(--ink-3); white-space: nowrap; }
-.slab-choice select { height: 38px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); color: var(--ink); }
+.slab-choice select { height: 38px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 19px; background: var(--paper); color: var(--ink); }
 .cut-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; margin-block: 12px; }
 .piece-bar { display: flex; align-items: flex-end; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
 .piece-bar p { margin-right: auto; align-self: center; line-height: 1.4; }
@@ -21,16 +21,17 @@
 .cut-question { align-self: center; padding-right: 6px; }
 .cut-done { margin-bottom: 16px; color: var(--accent); }
 
-.waste strong { display: block; margin-top: 6px; font-size: 44px; line-height: 1.15; font-weight: 500; letter-spacing: -0.04em; }
-.waste > p { color: var(--ink-3); }
+.waste { display: flex; flex-direction: column; gap: 14px; }
+.waste .card { flex: 1; padding: 20px 22px; }
+.waste .tiles strong { padding-top: 22px; font-size: 30px; }
 .waste .is-cut { --part: var(--ink); }
 .waste .is-leftover { --part: var(--green); }
 .waste .is-waste { --part: #ccd4d0; }
-.stone-bar { display: flex; gap: 2px; height: 14px; margin: 22px 0 12px; }
-.stone-bar i { border-radius: 3px; background: var(--part); transition: width 180ms; }
+.stone-bar { display: flex; gap: 3px; height: 40px; margin: 18px 0 10px; }
+.stone-bar i { border-radius: 8px; background: var(--part); transition: width 180ms; }
 .stone-part { display: flex; align-items: center; }
 .stone-part::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 3px; background: var(--part); }
-.waste .facts > div { padding: 17px 0; }
+.waste .facts > div { padding: 13px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .stone-bar i { transition: none; }
@@ -39,6 +40,8 @@
   .cut-desk { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
+  .cut-desk, .waste { gap: 10px; }
+  .cut-desk > .card { padding: 16px 14px; }
   .cut-desk header, .cut-foot { flex-direction: column; align-items: stretch; }
   .cut-tools { justify-content: space-between; flex-wrap: wrap; }
   .piece-bar { flex-wrap: wrap; }

@@ -1,6 +1,8 @@
-/* Six racks of slabs, and the chosen slab below them. */
+/* Six racks of slabs, and the chosen slab beside them. */
 
-.yard { display: grid; gap: 16px; }
+.yard { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+.yard-racks { padding: 18px 14px 14px; }
+.yard-racks > .segmented { margin-left: 6px; }
 .yard .is-free { background: #e0f2e9; }
 .yard .is-held { background: #a8d9c0; }
 .yard .is-booked { background: var(--green); }
@@ -9,11 +11,12 @@
 /* The pale swatch needs an edge on the gray filter. */
 .yard .segmented .is-free { box-shadow: inset 0 0 0 1px #8fcdae; }
 
-.racks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 22px; }
+.racks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 16px; padding: 6px; border-radius: 18px; background: #f6f7f7; }
+.rack { min-width: 0; padding: 14px 14px 10px; border-radius: 13px; background: var(--paper); }
 .rack h2 { display: flex; align-items: baseline; justify-content: space-between; font-size: 17px; }
 .rack h2 small { font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .rack > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 8px; }
-.rack button { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: clamp(150px, (100dvh - 486px) / 2, 240px); padding: 0; border: 0; background: none; }
+.rack button { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: clamp(150px, (100dvh - 390px) / 2, 280px); padding: 0; border: 0; background: none; }
 /* The longest slab leaves room for the lot number under it. */
 .rack button i { flex: none; position: relative; width: calc(100% - 5px); max-width: 46px; height: calc((100% - 29px) * var(--length)); border-radius: 5px; background: var(--line) center / cover; box-shadow: inset 0 0 0 1px rgb(19 23 21 / 0.14); overflow: hidden; transition: opacity 160ms, transform 160ms; }
 .rack button i u { position: absolute; inset: auto 0 0; height: 9px; }
@@ -22,27 +25,37 @@
 .rack button span { padding: 1px 3px; border-radius: 6px; font-size: 14px; color: var(--ink-3); }
 .rack button:hover span { color: var(--ink); }
 .rack [aria-pressed="true"] span, .rack [aria-pressed="true"]:hover span { background: var(--ink); color: #fff; }
+/* The numbers are wider than the slabs, so every second one shows only when it is chosen. */
 @media (min-width: 861px) {
-  .rack[data-crowded] button:nth-child(even):not([aria-pressed="true"], :hover) span { visibility: hidden; }
+  .rack button:nth-child(even):not([aria-pressed="true"], :hover) span { visibility: hidden; }
+  .rack :is([aria-pressed="true"] + button, button:has(+ [aria-pressed="true"])) span { visibility: hidden; }
 }
 .rack [data-dim] i { filter: grayscale(1); opacity: 0.2; }
 
-.slab-details { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 48px; min-height: 156px; }
-.slab-details dl { display: flex; gap: 32px; }
-.slab-details dt { color: var(--ink-3); }
-.slab-details dd { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; }
-.slab-details h2 + .bad { color: var(--bad); }
-.slab-actions { display: flex; align-items: flex-end; gap: 10px; }
-.slab-actions .field { width: 156px; }
-.slab-actions .btn, .slab-actions .field input { height: 42px; }
-.slab-details > .bad { grid-column: 1 / -1; }
+.slab-details { display: flex; flex-direction: column; padding: 6px 6px 14px; }
+.slab-details > i { height: 150px; margin-bottom: 14px; border-radius: 16px; background: var(--line) center / cover; }
+.slab-details > :is(h2, p, .facts, .slab-actions) { margin-inline: 14px; }
+.slab-details h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+.slab-details > p { margin-top: 2px; color: var(--ink-3); }
+.slab-details > .bad { color: var(--bad); }
+.slab-details .tiles { margin-top: 14px; border-radius: 18px; }
+.slab-details .tiles strong { font-size: 25px; }
+.slab-details .tiles > * { padding: 12px 10px 10px 14px; border-radius: 13px; }
+.slab-details .facts { margin-block: 8px 14px; }
+.slab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.slab-actions .btn { flex: 1; height: 44px; border-radius: 22px; }
+.slab-actions .btn:not(.btn-primary) { border-color: transparent; background: var(--frame); }
+.slab-actions .field { flex: 1 1 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .rack button i { transition: none; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1330px) {
   .racks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slab-details { grid-template-columns: minmax(0, 1fr); }
+  .rack button { height: 190px; }
+}
+@media (max-width: 1100px) {
+  .yard { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .racks { grid-template-columns: minmax(0, 1fr); }
@@ -50,6 +63,6 @@
   .yard .segmented button { flex: 1 1 auto; height: 38px; }
   .rack > div { grid-auto-flow: row; grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 12px; }
   .rack button { height: 130px; }
-  .slab-actions { flex-wrap: wrap; }
-  .slab-actions .field, .slab-actions .btn { flex: 1 1 130px; width: auto; }
+  .yard { gap: 10px; }
+  .yard-racks { padding: 12px 6px 6px; }
 }
