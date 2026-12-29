@@ -1,5 +1,7 @@
 # Ashby Stone Works
 
+[![Checks](https://github.com/FuadMdv/ashby-stone/actions/workflows/checks.yml/badge.svg)](https://github.com/FuadMdv/ashby-stone/actions/workflows/checks.yml)
+
 Software for a countertop fabricator with its own yard of stone slabs. The company, its customers and its lots are made up.
 
 Two things cost such a shop money. Customers fall for a photograph of a slab that is sold or too small. And good
