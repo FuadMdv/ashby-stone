@@ -1,4 +1,4 @@
-/* The slab to scale, the counter seen from above, its sizes and its price. Used on the site and in the office. */
+/* The slab to scale, the counter seen from above, its sizes and its price. */
 
 .slab { min-width: 0; }
 .slab svg { display: block; margin-inline: auto; overflow: visible; }

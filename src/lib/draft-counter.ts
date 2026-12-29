@@ -49,31 +49,3 @@ export function finishCounter(draft: DraftCounter): { counter: Counter } | { pro
   const problem = counterProblem(counter);
   return problem ? { problem } : { counter };
 }
-
-/** Sizes travel in the address, so a page can be shared or reloaded. Nothing personal goes there. */
-export function counterToQuery(counter: Counter): string {
-  return new URLSearchParams({
-    shape: counter.shape,
-    runs: counter.runs.join("x"),
-    depth: String(counter.depth),
-    splash: counter.backsplash ? "1" : "0",
-    sinks: String(counter.sinks),
-    cooktops: String(counter.cooktops),
-  }).toString();
-}
-
-type Query = Record<string, string | string[] | undefined>;
-
-/** Reads the address back. Anything odd falls back to a usual kitchen instead of an error page. */
-export function counterFromQuery(query: Query): Counter {
-  const shape = Object.keys(SHAPE_INFO).find((name) => name === query.shape) as Shape | undefined;
-  const standard = standardCounter(shape ?? "l");
-  if (!shape || typeof query.runs !== "string") return standard;
-  const runs = query.runs.split("x").map(Number);
-  if (runs.length !== standard.runs.length || !runs.every(Number.isFinite)) return standard;
-  const count = (value: unknown) => Math.min(LIMITS.cutouts, Math.max(0, Math.trunc(Number(value)) || 0));
-  const finished = finishCounter({
-    shape, runs, depth: Number(query.depth) || standard.depth, backsplash: query.splash === "1", sinks: count(query.sinks), cooktops: count(query.cooktops),
-  });
-  return "counter" in finished ? finished.counter : standard;
-}

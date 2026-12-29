@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { lengthsIn } from "@/lib/ai/numbers";
-import { counterFromQuery, counterToQuery, standardCounter } from "@/lib/draft-counter";
 
 describe("lengthsIn", () => {
   it.each([
@@ -14,16 +13,4 @@ describe("lengthsIn", () => {
   ])("reads %s", (words, inches) => expect(lengthsIn(words)).toEqual([inches]));
 
   it("keeps both meanings of a number without a unit", () => expect(lengthsIn("6 by 3")).toEqual([6, 72, 3, 36]));
-});
-
-describe("sizes in the address", () => {
-  it("survive the way there and back", () => {
-    const counter = { ...standardCounter("u"), depth: 24.75, backsplash: true };
-    expect(counterFromQuery(Object.fromEntries(new URLSearchParams(counterToQuery(counter))))).toEqual(counter);
-  });
-
-  it("fall back to a usual kitchen when someone edits them badly", () => {
-    expect(counterFromQuery({ shape: "l", runs: "9999x-3" })).toEqual(standardCounter("l"));
-    expect(counterFromQuery({ shape: "spiral" })).toEqual(standardCounter("l"));
-  });
 });

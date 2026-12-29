@@ -15,7 +15,7 @@ the waste figure is not flattered by strips nobody will buy.
 **Remnants never get a hidden seam.** A long run may be joined on a full slab, because the customer sees the seam in the
 drawing and the price. A remnant is sold as one piece that fits or it is not offered.
 
-**A remnant is only called cheaper when it is.** The site prices both and shows the saving from the two real totals.
+**A remnant is only called cheaper when it is.** The program prices both and shows the saving from the two real totals.
 
 **Quotes keep their price.** The lines are stored with the quote. A new price list does not rewrite old quotes.
 

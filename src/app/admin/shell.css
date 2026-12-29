@@ -73,8 +73,6 @@
 .office-bar > * { height: 52px; border-radius: 26px; background: var(--paper); }
 .brand { display: flex; align-items: center; gap: 11px; margin-right: auto; padding: 0 22px 0 7px; font-size: 19px; font-weight: 550; letter-spacing: -0.015em; }
 .brand i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #fff; }
-.public-link { display: flex; align-items: center; gap: 9px; padding: 0 20px; text-decoration: none; }
-.public-link:hover { background: var(--soft); }
 
 .rail { align-self: start; display: grid; gap: 2px; width: 88px; margin: 16px 0 16px 20px; padding: 8px; border-radius: 26px; background: var(--paper); }
 .rail a { display: grid; justify-items: center; gap: 3px; padding: 4px 0 7px; border-radius: 18px; color: var(--ink-3); font-size: 14px; line-height: 1.3; text-decoration: none; white-space: nowrap; }
@@ -102,7 +100,6 @@
 @media (max-width: 860px) {
   .office { display: block; height: auto; min-height: 100dvh; }
   .office-bar { padding: 12px 12px 0; }
-  .public-link { width: 52px; padding: 0 17px; font-size: 0; }
   .person { padding: 0 7px; }
   .person > :is(p, svg) { display: none; }
   /* The row runs over the edge and scrolls. */

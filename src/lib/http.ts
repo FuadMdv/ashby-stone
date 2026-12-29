@@ -8,7 +8,7 @@ const refuse = (status: number, error: string) => NextResponse.json({ error }, {
 
 type Options<Body, Params> = {
   body: z.ZodType<Body>;
-  /** Leave out only for what the public site may do. */
+  /** Leave out only for what anybody may do. */
   permission?: Permission;
   run: (body: Body, params: Params) => Promise<unknown>;
 };

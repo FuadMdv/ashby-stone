@@ -4,7 +4,7 @@ Software for a countertop fabricator with its own yard of stone slabs. The compa
 
 Two things cost such a shop money. Customers fall for a photograph of a slab that is sold or too small. And good
 leftovers stand in the yard for months, because nobody remembers them when a small job comes in. Here every job is drawn
-on the real slab, to scale, and what is left goes back on the rack as a remnant that the website sells.
+on the real slab, to scale, and what is left goes back on the rack as a remnant that the next small job can use.
 
 ![Cut plan](docs/cuts.png)
 
@@ -20,20 +20,11 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 | Quotes `/admin/quotes` | All quotes, each on its own stone, the waiting ones on top with the days they wait. One quote is a bill beside a plan of its slab. Accepting it books the slab and creates the job. |
 | Read a message `/admin/message` | A contractor's message becomes counters in inches, with questions for what is missing. The example opens already read. |
 
-![Public home](docs/home.png)
-
-| Public site | |
-| --- | --- |
-| Home `/site` | The visitor's counter from above, in the very stone it would be cut from. Type the wall lengths beside it, tap another stone, and the installed price follows. |
-| All stones `/find` | Every stone that fits, all slabs at one scale, each with the pieces drawn on it and the price. Sizes and filters open on demand. |
-| Slab `/stones/[lot]` | The pieces on the slab, the finished counter, or the bare stone. The price opens line by line. A hold keeps the slab for three days. |
-| Quote `/quote` | Four fields beside the counter and its price. The request arrives in the office. |
-
 ## Run it
 
 ```
 npm install
-npm run dev         # http://localhost:3000 opens the office, /site the public site
+npm run dev         # http://localhost:3000 opens the office
 npm test            # rules, prices, roles, the database
 npm run eval        # the message reader on recorded answers
 ```
@@ -85,5 +76,5 @@ does without a key.
 - The app does not use the yard's own tables yet. `supabase/migrations/0001_yard.sql` has them with their access rules, tested with
   PGlite; `src/lib/data/store.ts` is the interface to write on top of them.
 - Slabs of one stone share one photograph. A real yard would photograph each slab.
-- No emails are sent, and public forms have no rate limit.
+- No emails are sent.
 - Pieces are rectangles. Curved islands and angled corners need a person.

@@ -4,7 +4,7 @@ import "./drawing.css";
 
 export const metadata: Metadata = {
   title: { default: "Ashby Stone Works", template: "%s | Ashby Stone Works" },
-  description: "Countertops cut from slabs you can see. Enter your sizes and see which slabs and remnants fit.",
+  description: "The office of a stone shop: every slab and remnant to scale, the cut plan, the holds and the quotes.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

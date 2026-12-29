@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe, Layers } from "lucide-react";
+import { Layers } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -19,7 +19,6 @@ export function OfficeShell({ menu, person, children }: OfficeShellProps) {
     <div className="office">
       <header className="office-bar">
         <div className="brand"><i><Layers /></i>Ashby Stone</div>
-        <Link className="public-link" href="/site"><Globe /> Public site</Link>
         {person}
       </header>
       <nav className="rail" aria-label="Office">
