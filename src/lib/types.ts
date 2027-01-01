@@ -1,3 +1,5 @@
+import type { Reading } from "./ai/reading";
+
 export type PriceLine = { label: string; detail: string; cents: number };
 export type Price = { lines: PriceLine[]; totalCents: number };
 
@@ -100,4 +102,17 @@ export type Job = {
   /** Set when someone moved pieces by hand. Otherwise the best plan is worked out from the sizes. */
   moves: Move[] | null;
   doneOn: string | null;
+};
+
+/** A message from a contractor. Our code checks the reading again each time, so a price or a wrong length never gets through. */
+export type Message = {
+  id: string;
+  /** The Message-ID of the email it came with. */
+  sourceId: string | null;
+  sender: { name: string; company: string | null; email: string | null };
+  receivedOn: string;
+  text: string;
+  /** What Claude wrote down. Null when it has not read the message. */
+  reading: Reading | null;
+  status: "Waiting" | "Quoted" | "Closed";
 };

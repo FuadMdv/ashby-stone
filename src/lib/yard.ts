@@ -5,15 +5,15 @@ import { extendedEnd, isActive, OLD_REMNANT_DAYS } from "./holds";
 import { sqft } from "./inches";
 import { can, type Role } from "./roles";
 import { slabStatus, type SlabStatus } from "./status";
-import type { Hold, Job, Quote, Slab, Stone } from "./types";
+import type { Hold, Job, Message, Quote, Slab, Stone } from "./types";
 
 /** What each screen receives. A role that may not see cost gets objects without the field, not a hidden column. */
 
-export type YardData = { stones: Stone[]; slabs: Slab[]; holds: Hold[]; quotes: Quote[]; jobs: Job[] };
+export type YardData = { stones: Stone[]; slabs: Slab[]; holds: Hold[]; quotes: Quote[]; jobs: Job[]; messages: Message[] };
 
 export async function loadYard(): Promise<YardData> {
-  const [stones, slabs, holds, quotes, jobs] = await Promise.all([store.stones(), store.slabs(), store.holds(), store.quotes(), store.jobs()]);
-  return { stones, slabs, holds, quotes, jobs };
+  const [stones, slabs, holds, quotes, jobs, messages] = await Promise.all([store.stones(), store.slabs(), store.holds(), store.quotes(), store.jobs(), store.messages()]);
+  return { stones, slabs, holds, quotes, jobs, messages };
 }
 
 export const stoneOf = (yard: YardData, slab: Slab) => yard.stones.find((stone) => stone.id === slab.stoneId)!;
@@ -110,5 +110,6 @@ export function menuCounts(yard: YardData) {
     holds: yard.holds.filter((hold) => isActive(hold, today())).length,
     cuts: yard.jobs.filter((job) => !job.doneOn).length,
     quotes: yard.quotes.filter((quote) => quote.status === "New").length,
+    messages: yard.messages.filter((message) => message.status === "Waiting").length,
   };
 }

@@ -45,6 +45,22 @@ describe("the shop's own tables", () => {
     expect((await store.quotes())[0]).toMatchObject({ number: quote.number, status: "Accepted" });
   });
 
+  it("answer a message once, also when two people save a quote for it", async () => {
+    const vanity = { shape: "vanity" as const, runs: [49], depth: 22.5, backsplash: false, sinks: 1, cooktops: 0 };
+    const before = (await store.quotes()).length;
+    const save = () => actions.requestQuote({ lot: "2262", counters: [vanity], ...buyer, street: "Elm Street, Northside", measureOn: null, messageId: "M-42" });
+    const both = await Promise.allSettled([save(), save()]);
+    expect(both.map(({ status }) => status).sort()).toEqual(["fulfilled", "rejected"]);
+    expect(await store.quotes()).toHaveLength(before + 1);
+    expect(await db.query("select status from messages where id = 42")).toEqual([{ status: "Quoted" }]);
+  });
+
+  it("take an email from the mailbox once", async () => {
+    const email = { sourceId: "<1@mail.example>", sender: { name: "Test Buyer", company: null, email: "buyer@mail.example" }, receivedOn: TODAY, text: "Vanity 49 in long, please.", reading: null, status: "Waiting" as const };
+    expect((await Promise.all([store.addMessage(email), store.addMessage(email)])).sort()).toEqual([false, true]);
+    expect((await store.messages()).at(-1)).toEqual({ id: "M-44", ...email });
+  });
+
   it("let only one of two customers hold a slab", async () => {
     const both = await Promise.allSettled([actions.placeHold({ lot: "2264", ...buyer }), actions.placeHold({ lot: "2264", ...buyer })]);
     expect(both.map(({ status }) => status).sort()).toEqual(["fulfilled", "rejected"]);

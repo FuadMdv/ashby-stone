@@ -14,13 +14,13 @@ on the real slab, to scale, and what is left goes back on the rack as a remnant 
 
 | Office | |
 | --- | --- |
-| Home `/admin` | The size a contractor left out: drag it and the island grows in its own stone, and the price follows. Below, won and quoted money by week, a click on a week shows its quotes. |
+| Home `/admin` | The waiting message worth the most, and the size it left out: drag it and the island grows in its own stone, and the price follows. Below, won and quoted money by week, a click on a week shows its quotes. |
 | Yard `/admin/yard` | All racks at once. Each slab shows its own stone and is as tall as it is long; the strip at its foot says what happens to it. A click tells the slab in full: hold it, extend, release, open its cut plan. |
 | Slabs `/admin/slabs` | All stones in a row; for the open one, one slab at large with its facts, and its other pieces at one scale. |
 | Holds `/admin/holds` | The hold to decide on, with extend and release, above all holds on a calendar, where each bar is the stone itself. |
 | Cut plan `/admin/cuts` | The customer's pieces on a photo of their stone. Drag a piece and waste, leftover and money follow. Type a measured size and the plan and price are worked out again. "Mark as cut" puts the leftover on the rack. |
 | Quotes `/admin/quotes` | All quotes, each on its own stone, the waiting ones on top with the days they wait. One quote is a bill beside a plan of its slab. Accepting it books the slab and creates the job. |
-| Read a message `/admin/message` | A contractor's message becomes counters in inches, with questions for what is missing. The example opens already read. |
+| Messages `/admin/message` | Who waits for a quote, and what each message still lacks. A message becomes counters in inches, with questions for the missing sizes, then a choice of slabs and a saved quote. |
 
 ## Run it
 
@@ -83,6 +83,19 @@ Leave out `-- --example` for an empty shop, and add a role after the name to cre
 - There is no screen for a new stone. It is added with SQL to `stones` and `stone_costs`, and `photo_id` is the id of an Unsplash photograph.
 - Without `ANTHROPIC_API_KEY` the sizes of a message are typed in by hand.
 
+### Messages straight from the mailbox
+
+`POST /api/incoming-email` takes an email from another program. `docs/gmail.gs` is a ready Google Apps Script that hands over
+every Gmail message with the label `quotes`; n8n, Zapier or a mail service can do the same.
+
+- The body is JSON: `messageId`, `from`, `name`, `subject`, `text`. The header `x-timestamp` holds the time in seconds, and
+  `x-signature` is `sha256=` plus the HMAC-SHA256 of `timestamp.body` in hex, made with `INCOMING_EMAIL_SECRET`. Requests older
+  than five minutes are refused, and the same email is taken once.
+- Claude reads it when it arrives. When Claude is away the message still waits in the list, and a person presses "Find the sizes".
+- Saving a quote and answering its message is one step, so two people cannot answer the same message twice.
+- An answered message is dropped after 30 days.
+- It is tested with a pretend Claude and signed requests. It has not run on a real mailbox yet.
+
 ## The public demo
 
 On a host with several servers the demo needs one Postgres database, or each server would show its own data.
@@ -98,7 +111,7 @@ does without a key.
 
 ## Limits
 
-- The message on the home screen is one saved example. There is no inbox behind it yet, so it stays after its quote is saved.
+- The three example messages come with readings written by hand, not by Claude.
 - Slabs of one stone share one photograph. A real yard would photograph each slab.
-- No emails are sent.
+- No emails are sent. Messages come in, but the answer goes out from the shop's own mail.
 - Pieces are rectangles. Curved islands and angled corners need a person.

@@ -2,6 +2,7 @@ import { addDays, isSunday } from "../clock";
 import { layoutPieces, type Counter } from "../layout";
 import { priceJob } from "../price";
 import type { Hold, Job, Piece, Quote, Slab } from "../types";
+import { MESSAGES } from "./messages";
 import { STONES } from "./stones";
 
 /** Sample yard of a made-up company. Every name, address and lot number is invented. */
@@ -186,4 +187,4 @@ const jobs: Job[] = [
 ];
 
 /** A fresh copy each time, so one test or visitor cannot change the next one's yard. */
-export const seed = () => structuredClone({ stones: STONES, slabs: allSlabs, holds, quotes, jobs });
+export const seed = () => structuredClone({ stones: STONES, slabs: allSlabs, holds, quotes, jobs, messages: MESSAGES });

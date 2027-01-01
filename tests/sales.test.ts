@@ -4,7 +4,7 @@ import { seed } from "@/lib/data/seed";
 import { withUsualSizes } from "@/lib/draft-counter";
 import { layoutPieces } from "@/lib/layout";
 import { priceJob } from "@/lib/price";
-import { mondayOf, readContractorMessage, salesByWeek } from "@/lib/sales";
+import { mondayOf, largestMessage, salesByWeek } from "@/lib/sales";
 
 const yard = seed();
 
@@ -32,7 +32,7 @@ describe("money by week", () => {
 });
 
 describe("the message on the home screen", () => {
-  const { counters, openLine, stone, isRemnant, cents } = readContractorMessage(yard)!;
+  const { counters, openLine, stone, isRemnant, cents } = largestMessage(yard)!;
   const priced = (width: number | null) => {
     const pieces = layoutPieces(counters.map((counter) => withUsualSizes({ ...counter, depth: counter.depth ?? width })));
     return priceJob(pieces, stone, isRemnant)!.totalCents;

@@ -46,6 +46,12 @@ export const companyTables: CompanyTables<Data> = {
         id: numberIn(id), quote_number: quoteNumber && numberIn(quoteNumber), customer, title, cut_on: cutOn, pieces, lots, moves, done_on: doneOn,
       })),
     },
+    {
+      name: "messages", key: ["id"],
+      rows: ({ messages }) => messages.map(({ id, sourceId, sender, receivedOn, text, reading, status }) => ({
+        id: numberIn(id), source_id: sourceId, sender_name: sender.name, sender_company: sender.company, sender_email: sender.email, received_on: receivedOn, body: text, reading, status,
+      })),
+    },
   ],
 
   open(rows) {
@@ -70,6 +76,10 @@ export const companyTables: CompanyTables<Data> = {
         id: `J-${row.id}`, quoteNumber: row.quote_number === null ? null : `Q-${row.quote_number}`, customer: row.customer, title: row.title, cutOn: row.cut_on,
         pieces: row.pieces, lots: row.lots, moves: row.moves, doneOn: row.done_on,
       })) as Data["jobs"],
+      messages: rows.messages.map((row) => ({
+        id: `M-${row.id}`, sourceId: row.source_id, sender: { name: row.sender_name, company: row.sender_company, email: row.sender_email },
+        receivedOn: row.received_on, text: row.body, reading: row.reading, status: row.status,
+      })) as Data["messages"],
     };
   },
 };

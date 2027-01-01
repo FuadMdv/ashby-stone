@@ -41,6 +41,8 @@ export const quoteRequest = z.object({
   ...person,
   street: z.string().trim().min(3, "Enter a street and district.").max(120),
   measureOn: day.nullable(),
+  /** The message this quote answers. */
+  messageId: z.string().max(20).optional(),
 });
 export const quoteChange = z.object({ action: z.enum(["accept", "close"]) });
 export const slabRequest = z.object({
@@ -57,6 +59,7 @@ export const cutRequest = z.object({
   sizes: z.array(z.object({ id: z.string().max(4), widthIn: inch({ min: 2, max: LIMITS.run.max }), depthIn: inch({ min: 2, max: LIMITS.depth.max }) })).max(24),
 });
 export const messageRequest = z.object({ message: z.string().trim().min(10, "Paste the whole message.").max(4000, "The message is too long.") });
+export const messageChange = z.object({ action: z.literal("close") });
 export const sessionRequest = z.object({ role: z.enum(ROLES) });
 
 export type CutRequest = z.infer<typeof cutRequest>;

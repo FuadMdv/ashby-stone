@@ -6,8 +6,8 @@ import { SalesDesk } from "@/components/admin/home/SalesDesk";
 import { WaitingMoney } from "@/components/admin/home/WaitingMoney";
 import { greeting, longDay, today } from "@/lib/clock";
 import { can } from "@/lib/roles";
-import { dayFigures, quoteRows, readContractorMessage, salesByWeek } from "@/lib/sales";
-import { currentPerson, isDemo } from "@/lib/session";
+import { dayFigures, largestMessage, quoteRows, salesByWeek } from "@/lib/sales";
+import { currentPerson } from "@/lib/session";
 import { loadYard } from "@/lib/yard";
 import "./home.css";
 
@@ -20,8 +20,7 @@ export default async function HomePage() {
   if (!can(role, "manage-quotes")) redirect("/admin/yard");
 
   const { weeks, all, waiting } = salesByWeek(yard);
-  // The saved message is an example, so a real shop does not see it.
-  const read = isDemo() ? readContractorMessage(yard) : null;
+  const read = largestMessage(yard);
   const isLargest = !!read && waiting.every((quote) => quote.cents < read.cents);
 
   return (

@@ -1,10 +1,19 @@
 /* The message, then the counters found in it, then the stones that fit them. */
 
+.message-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin-bottom: 14px; padding: 6px; border-radius: 22px; background: var(--frame); }
+.message-tabs a { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; text-decoration: none; }
+.message-tabs a:hover { background: var(--soft); }
+.message-tabs a[aria-current] { background: var(--paper); }
+.message-tabs span { display: grid; min-width: 0; }
+.message-tabs b { font-weight: 500; }
+.message-tabs small { color: var(--ink-3); font-size: 15px; }
+
 .message-desk { display: grid; gap: 14px; align-items: stretch; }
 .message-desk[data-read] { grid-template-columns: 384px minmax(0, 1fr); }
 .message-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .message-text textarea { flex: 1; width: 100%; min-height: 440px; padding: 0; border: 0; background: none; font-size: 34px; line-height: 1.5; letter-spacing: -0.02em; resize: none; }
-.message-text > .btn-primary { height: 46px; padding-inline: 20px; }
+.message-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.message-actions .btn-primary { height: 46px; padding-inline: 20px; }
 [data-read] .message-text textarea { flex: none; min-height: 0; height: 236px; font-size: 16px; letter-spacing: 0; }
 .message-by-hand { margin-top: 20px; }
 
@@ -23,7 +32,7 @@
 .message-plan polygon { fill: var(--paper); }
 .message-plan text { font-size: 18px; }
 .message-plan .is-open { fill: var(--bad); }
-.message-plan[data-gap] polygon { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 7 6; }
+.message-plan polygon[data-open] { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 7 6; }
 .message-desk .counter-fields { grid-template-columns: repeat(3, auto); gap: 18px 36px; align-items: center; margin-bottom: 14px; }
 .message-desk :is(.shapes, .lengths) { grid-column: 1 / -1; }
 .message-desk .shapes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -52,6 +61,7 @@
   .message-desk, .message-desk[data-read] { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
+  .message-tabs { grid-template-columns: minmax(0, 1fr); }
   .message-desk { gap: 10px; }
   .offers { grid-template-columns: minmax(0, 1fr); }
   .message-text textarea { min-height: 360px; font-size: 20px; }

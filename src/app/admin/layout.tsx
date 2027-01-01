@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const sales: MenuItem[] = [
     { href: "/admin", label: "Home", icon: <House /> },
     { href: "/admin/quotes", label: "Quotes", icon: <FileText />, count: counts.quotes },
-    { href: "/admin/message", label: "Messages", icon: <MessageSquareText /> },
+    { href: "/admin/message", label: "Messages", icon: <MessageSquareText />, count: counts.messages },
   ];
   const stone: MenuItem[] = [
     { href: "/admin/holds", label: "Holds", icon: <Hourglass />, count: counts.holds },

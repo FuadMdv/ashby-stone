@@ -49,6 +49,9 @@ export async function askModel(message: string, stones = STONES): Promise<Readin
 }
 
 export async function readMessage(message: string): Promise<MessageDraft> {
+  // Without Claude a saved message keeps the reading it came with.
+  const saved = (await store.messages()).find((item) => item.reading && item.text === message);
+  if (!process.env.ANTHROPIC_API_KEY && saved?.reading) return { ...checkReading(message, saved.reading, await store.stones()), exampleMessage: null };
   // The recorded answer belongs to the example. In a real shop somebody enters the sizes by hand instead.
   if (!(await mayCallClaude())) return companyDatabase() ? { counters: [], stoneId: null, notes: [], questions: [], exampleMessage: null } : recordedDraft();
   try {

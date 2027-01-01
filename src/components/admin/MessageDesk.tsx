@@ -1,14 +1,16 @@
 "use client";
 
-import { ArrowLeft, Check, FilePlus2, MessageSquareText, Pencil, Search } from "lucide-react";
+import { ArrowLeft, Check, FilePlus2, MessageSquareText, Pencil, Search, X } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { MessageDraft } from "@/lib/ai/read-message";
-import type { DraftCounter } from "@/lib/ai/reading";
+import type { Draft, DraftCounter } from "@/lib/ai/reading";
 import { finishCounter, questionsFor, standardCounter, withUsualSizes } from "@/lib/draft-counter";
 import { SHAPE_INFO } from "@/lib/layout";
 import type { MatchResult, StoneMatch } from "@/lib/match";
 import { wholeDollars } from "@/lib/price";
+import type { Message } from "@/lib/types";
 import { CounterFields, LengthField } from "../CounterFields";
 import { ShapePlan } from "../ShapePlan";
 import { Segmented } from "../ui";
@@ -21,18 +23,23 @@ const isComplete = (counter: DraftCounter) => counter.depth !== null && counter.
 const firstGap = (counters: DraftCounter[]) => Math.max(0, counters.findIndex((counter) => !isComplete(counter)));
 
 type MessageDeskProps = {
-  example: string;
+  /** Null for a message that somebody pastes. */
+  message: Pick<Message, "id" | "sender" | "text"> | null;
+  /** Where to go when this one needs no quote. */
+  nextHref: string;
   /** What to know while Claude is off. */
   note: string | null;
   stoneNames: Record<string, string>;
-  /** The reading of the example. */
-  initialDraft: MessageDraft | null;
+  initialDraft: Draft | null;
 };
 
-export function MessageDesk({ example, note, stoneNames, initialDraft }: MessageDeskProps) {
+export function MessageDesk({ message: saved, nextHref, note, stoneNames, initialDraft }: MessageDeskProps) {
   const { send, isSending, problem } = useSend();
-  const [message, setMessage] = useState(example);
-  const [draft, setDraft] = useState(initialDraft);
+  const router = useRouter();
+  // The list behind the desk may change while somebody works, so the desk keeps the message it opened with.
+  const [opened] = useState(saved);
+  const [message, setMessage] = useState(opened?.text ?? "");
+  const [draft, setDraft] = useState<Draft | null>(initialDraft);
   const [counters, setCounters] = useState<DraftCounter[]>(initialDraft?.counters ?? []);
   const [open, setOpen] = useState(() => firstGap(counters));
   const [isEditing, setIsEditing] = useState(false);
@@ -71,10 +78,13 @@ export function MessageDesk({ example, note, stoneNames, initialDraft }: Message
     e.preventDefault();
     if (!chosen) return;
     const form = new FormData(e.currentTarget);
-    const saved = await send<{ number: string }>("POST", "/api/quotes", {
-      lot: chosen.best.lots[0], counters: ready, customer: form.get("customer"), email: form.get("email"), street: form.get("street"), measureOn: null,
+    const quote = await send<{ number: string }>("POST", "/api/quotes", {
+      lot: chosen.best.lots[0], counters: ready, customer: form.get("customer"), email: form.get("email"), street: form.get("street"), measureOn: null, messageId: opened?.id,
     });
-    if (saved) setSavedAs(saved.number);
+    if (quote) setSavedAs(quote.number);
+  };
+  const close = async () => {
+    if (await send("PATCH", `/api/messages/${opened!.id}`, { action: "close" })) router.push(nextHref);
   };
 
   const counter = counters[open];
@@ -82,9 +92,12 @@ export function MessageDesk({ example, note, stoneNames, initialDraft }: Message
   return (
     <div className="message-desk" data-read={draft ? true : undefined}>
       <section className="card card-body message-text">
-        <h2>{draft ? "Message" : "What did the contractor write?"}</h2>
+        <h2>{opened ? [opened.sender.name, opened.sender.company].filter(Boolean).join(", ") : draft ? "Message" : "What did the contractor write?"}</h2>
         <textarea aria-label="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
-        <button className={draft ? "btn" : "btn btn-primary"} disabled={isSending} onClick={read}><MessageSquareText /> {draft ? "Read again" : "Find the sizes"}</button>
+        <div className="message-actions">
+          <button className={draft ? "btn" : "btn btn-primary"} disabled={isSending} onClick={read}><MessageSquareText /> {draft ? "Read again" : "Find the sizes"}</button>
+          {opened && !savedAs && <button className="btn" disabled={isSending} onClick={close}><X /> No quote</button>}
+        </div>
         {note && <p className="quiet">{note}</p>}
         {problem && <p className="bad" role="alert">{problem}</p>}
         {reading && <Findings reading={reading} />}
@@ -135,8 +148,8 @@ export function MessageDesk({ example, note, stoneNames, initialDraft }: Message
             <p className="message-saved">Saved as <Link href={`/admin/quotes/${savedAs}`}>{savedAs}</Link>. Nothing was sent to the customer.</p>
           ) : chosen && (
             <form className="offer-form" onSubmit={saveQuote}>
-              <label className="field"><span>Customer</span><input name="customer" required minLength={2} /></label>
-              <label className="field"><span>Email</span><input name="email" type="email" required /></label>
+              <label className="field"><span>Customer</span><input name="customer" required minLength={2} defaultValue={opened?.sender.name} /></label>
+              <label className="field"><span>Email</span><input name="email" type="email" required defaultValue={opened?.sender.email ?? undefined} /></label>
               <label className="field"><span>Street and district</span><input name="street" required minLength={3} /></label>
               <button className="btn btn-primary" disabled={isSending}><FilePlus2 /> Save the quote</button>
             </form>
@@ -180,7 +193,7 @@ function OpenSizes({ counter, asRead, onChange }: CounterProps & { onChange: (co
 function CounterDrawing({ counter, maxHeight }: { counter: DraftCounter; maxHeight: number }) {
   const { box, width } = useWidth<HTMLDivElement>(700);
   return (
-    <div className="message-plan" ref={box} data-gap={!isComplete(counter) || undefined}>
+    <div className="message-plan" ref={box}>
       <ShapePlan {...withUsualSizes(counter)} width={width} height={Math.min(width * 0.62, maxHeight)} labelled open={{ runs: counter.runs.map((run) => run === null), depth: counter.depth === null }} />
     </div>
   );

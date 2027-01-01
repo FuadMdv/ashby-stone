@@ -25,21 +25,24 @@ export function ShapePlan({ shape, runs, depth, width, height, labelled, open }:
   const top = (height - reach[1] * scale) / 2;
   const at = ([x, y]: Point) => `${left + x * scale},${top + y * scale}`;
   const [a, b, c] = runs.map((run, i) => (open?.runs[i] ? "? in" : `${inches(run)} in`));
+  const isOpen = (i: number) => (open?.runs[i] ? "is-open" : undefined);
+  /** A galley has two parts, and only the one without a size is open. */
+  const isPartOpen = (i: number) => !!open && (open.depth || (parts.length > 1 ? open.runs[i] : open.runs.includes(true)));
   const above = { x: width / 2, y: top - 10, textAnchor: "middle" } as const;
   const onRight = (length: number) => ({ x: left + reach[0] * scale + 10, y: top + (length * scale) / 2 + 5, textAnchor: "start" }) as const;
   const onLeft = (length: number) => ({ x: left - 10, y: top + (length * scale) / 2 + 5, textAnchor: "end" }) as const;
 
   return (
     <svg className="shape-plan" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${SHAPE_INFO[shape].name}, seen from above`}>
-      {parts.map((part, i) => <polygon key={i} points={part.map(at).join(" ")} />)}
+      {parts.map((part, i) => <polygon key={i} points={part.map(at).join(" ")} data-open={isPartOpen(i) || undefined} />)}
       {labelled && (
         <>
-          <text {...above}>{shape === "u" ? b : a}</text>
-          {shape === "l" && <text {...onRight(runs[1])}>{b}</text>}
-          {shape === "u" && <text {...onLeft(runs[0])}>{a}</text>}
-          {shape === "u" && <text {...onRight(runs[2])}>{c}</text>}
+          <text {...above} className={isOpen(shape === "u" ? 1 : 0)}>{shape === "u" ? b : a}</text>
+          {shape === "l" && <text {...onRight(runs[1])} className={isOpen(1)}>{b}</text>}
+          {shape === "u" && <text {...onLeft(runs[0])} className={isOpen(0)}>{a}</text>}
+          {shape === "u" && <text {...onRight(runs[2])} className={isOpen(2)}>{c}</text>}
           {open && shape !== "u" && <text {...onLeft(depth)} className={open.depth ? "is-open" : undefined}>{open.depth ? "? in" : `${inches(depth)} in`}</text>}
-          {shape === "galley" && <text x={width / 2} y={top + reach[1] * scale + 20} textAnchor="middle">{b}</text>}
+          {shape === "galley" && <text x={width / 2} y={top + reach[1] * scale + 20} textAnchor="middle" className={isOpen(1)}>{b}</text>}
         </>
       )}
     </svg>

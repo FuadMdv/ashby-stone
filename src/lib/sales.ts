@@ -2,11 +2,10 @@ import { photo } from "./data/stones";
 import { addDays, daysBetween, monthDay, shortDay, today } from "./clock";
 import type { DraftCounter } from "./ai/reading";
 import { withUsualSizes } from "./draft-counter";
-import { EXAMPLE } from "./ai/example";
-import { recordedDraft } from "./ai/read-message";
 import { jobTitle, layoutPieces } from "./layout";
 import { matchStones } from "./match";
-import type { Quote, QuoteStatus, Stone } from "./types";
+import { draftOf, waitingMessages } from "./messages";
+import type { Message, Quote, QuoteStatus, Stone } from "./types";
 import { findSlab, freeSlabs, onRacks, stoneOf, type YardData } from "./yard";
 import { isActive } from "./holds";
 
@@ -93,7 +92,8 @@ export function dayFigures(yard: YardData, weeks: Week[]): DayFigures {
 }
 
 export type ReadMessage = {
-  sender: { name: string; company: string };
+  id: string;
+  sender: Message["sender"];
   /** The sentence of the message that leaves a size open. */
   openLine: string;
   counters: DraftCounter[];
@@ -103,20 +103,27 @@ export type ReadMessage = {
   cents: number;
 };
 
-/** The contractor's message with the recorded answer of the model, checked and priced by our own code. Null when no free slab fits. */
-export function readContractorMessage(yard: YardData): ReadMessage | null {
-  const { counters, stoneId } = recordedDraft();
-  const stone = yard.stones.find((s) => s.id === stoneId);
-  if (!stone) return null;
+/** The waiting message worth the most, checked and priced by our own code. Null when none of them can be priced yet. */
+export function largestMessage(yard: YardData): ReadMessage | null {
+  const read = waitingMessages(yard.messages).flatMap((message) => priceMessage(yard, message) ?? []);
+  return read.sort((a, b) => b.cents - a.cents)[0] ?? null;
+}
+
+function priceMessage(yard: YardData, message: Message): ReadMessage | null {
+  const draft = draftOf(message, yard.stones);
+  const stone = yard.stones.find((s) => s.id === draft?.stoneId);
+  if (!draft?.counters.length || !stone) return null;
+  const { counters } = draft;
   const [offer] = matchStones({ ...yard, stones: [stone] }, layoutPieces(counters.map(withUsualSizes))).matches;
   if (!offer) return null;
 
-  const open = Math.max(0, counters.findIndex((counter) => counter.depth === null));
-  const words = EXAMPLE.reading.counters[open].runs[0].words ?? "";
-  const openLine = EXAMPLE.message.split(/(?<=\.)\s+/).find((sentence) => sentence.includes(words)) ?? "";
+  const open = Math.max(0, counters.findIndex((counter) => counter.depth === null || counter.runs.includes(null)));
+  const words = message.reading?.counters[open].runs[0]?.words ?? "";
+  const openLine = message.text.split(/(?<=\.)\s+/).find((sentence) => sentence.includes(words)) ?? "";
 
   return {
-    sender: EXAMPLE.sender,
+    id: message.id,
+    sender: message.sender,
     openLine,
     counters,
     stone: { name: stone.name, photoId: stone.photoId, priceSqftCents: stone.priceSqftCents, remnantTier: stone.remnantTier },

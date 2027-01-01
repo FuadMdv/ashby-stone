@@ -18,6 +18,7 @@ export class ActionError extends Error {
 }
 
 const DAYS_TO_CUT = 7;
+const ANSWERED = "This message already has an answer.";
 
 function slabToSell(yard: YardData, lot: string): Slab {
   const slab = findSlab(yard, lot);
@@ -42,7 +43,7 @@ export async function changeHold(id: string, action: "extend" | "release"): Prom
   return store.updateHold(id, { lastDay });
 }
 
-export async function requestQuote({ lot, counters, customer, email, street, measureOn }: QuoteRequest): Promise<Quote> {
+export async function requestQuote({ lot, counters, customer, email, street, measureOn, messageId }: QuoteRequest): Promise<Quote> {
   const yard = await loadYard();
   const slab = findSlab(yard, lot);
   if (!slab) throw new ActionError(404, "This lot is not in the yard.");
@@ -54,9 +55,16 @@ export async function requestQuote({ lot, counters, customer, email, street, mea
   const pieces = layoutPieces(counters);
   const { plan, price, reason } = offerOnLot(yard, lot, pieces) ?? { plan: null, price: null, reason: "This slab is already cut." };
   if (!plan || !price) throw new ActionError(422, reason ?? "These pieces do not fit.");
-  return store.addQuote({
+  const quote = await store.addQuote({
     customer, email, street, measureOn, pieces, lots: plan.sheets.map((s) => s.lot), price, status: "New", createdOn: today(),
-  });
+  }, messageId);
+  if (!quote) throw new ActionError(409, ANSWERED);
+  return quote;
+}
+
+/** The message does not ask for a quote. */
+export async function closeMessage(id: string): Promise<void> {
+  if (!(await store.closeMessage(id))) throw new ActionError(409, ANSWERED);
 }
 
 export async function decideQuote(number: string, action: "accept" | "close"): Promise<Job | null> {
