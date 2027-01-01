@@ -6,5 +6,6 @@ import { loadYard } from "@/lib/yard";
 
 export const POST = route({
   body: matchRequest,
+  permission: "manage-quotes",
   run: async ({ counters }) => matchStones(await loadYard(), layoutPieces(counters)),
 });

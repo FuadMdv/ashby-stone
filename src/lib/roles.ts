@@ -11,8 +11,11 @@ const ALLOWED: Record<Role, Permission[]> = {
 
 export const can = (role: Role, permission: Permission) => ALLOWED[role].includes(permission);
 
+export const TITLES: Record<Role, string> = { owner: "Owner", yard: "Yard manager", sales: "Sales" };
+
+/** The people of the sample yard, one for each role. */
 export const PEOPLE: Record<Role, { name: string; title: string }> = {
-  owner: { name: "Ellen Harwood", title: "Owner" },
-  yard: { name: "Luis Ferrante", title: "Yard manager" },
-  sales: { name: "Priya Lindqvist", title: "Sales" },
+  owner: { name: "Ellen Harwood", title: TITLES.owner },
+  yard: { name: "Luis Ferrante", title: TITLES.yard },
+  sales: { name: "Priya Lindqvist", title: TITLES.sales },
 };

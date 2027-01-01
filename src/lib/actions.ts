@@ -1,4 +1,4 @@
-import { addDays, isSunday, shortDay, TODAY } from "./clock";
+import { addDays, isSunday, shortDay, today } from "./clock";
 import { store } from "./data/store";
 import { jobPlan } from "./job-plan";
 import { extendedEnd, holdEnd, isActive } from "./holds";
@@ -28,15 +28,15 @@ function slabToSell(yard: YardData, lot: string): Slab {
 
 export async function placeHold(request: Pick<Hold, "lot" | "customer" | "email">): Promise<Hold> {
   slabToSell(await loadYard(), request.lot);
-  const hold = await store.addHold({ ...request, placedOn: TODAY, lastDay: holdEnd(TODAY), releasedOn: null }, TODAY);
+  const hold = await store.addHold({ ...request, placedOn: today(), lastDay: holdEnd(today()), releasedOn: null }, today());
   if (!hold) throw new ActionError(409, "Someone else has this slab now. Please pick another one.");
   return hold;
 }
 
 export async function changeHold(id: string, action: "extend" | "release"): Promise<void> {
-  const hold = (await store.holds()).find((h) => h.id === id && isActive(h, TODAY));
+  const hold = (await store.holds()).find((h) => h.id === id && isActive(h, today()));
   if (!hold) throw new ActionError(404, "This hold has already ended.");
-  if (action === "release") return store.updateHold(id, { releasedOn: TODAY });
+  if (action === "release") return store.updateHold(id, { releasedOn: today() });
   const lastDay = extendedEnd(hold);
   if (!lastDay) throw new ActionError(409, "This hold has run for as long as we allow.");
   return store.updateHold(id, { lastDay });
@@ -47,15 +47,15 @@ export async function requestQuote({ lot, counters, customer, email, street, mea
   const slab = findSlab(yard, lot);
   if (!slab) throw new ActionError(404, "This lot is not in the yard.");
   // The customer who holds the slab may of course ask for a quote on it.
-  const ownHold = yard.holds.some((h) => h.lot === lot && isActive(h, TODAY) && h.email === email);
+  const ownHold = yard.holds.some((h) => h.lot === lot && isActive(h, today()) && h.email === email);
   if (!ownHold) slabToSell(yard, lot);
-  if (measureOn && (measureOn <= TODAY || isSunday(measureOn))) throw new ActionError(422, "Pick a day after today, Monday to Saturday.");
+  if (measureOn && (measureOn <= today() || isSunday(measureOn))) throw new ActionError(422, "Pick a day after today, Monday to Saturday.");
 
   const pieces = layoutPieces(counters);
   const { plan, price, reason } = offerOnLot(yard, lot, pieces) ?? { plan: null, price: null, reason: "This slab is already cut." };
   if (!plan || !price) throw new ActionError(422, reason ?? "These pieces do not fit.");
   return store.addQuote({
-    customer, email, street, measureOn, pieces, lots: plan.sheets.map((s) => s.lot), price, status: "New", createdOn: TODAY,
+    customer, email, street, measureOn, pieces, lots: plan.sheets.map((s) => s.lot), price, status: "New", createdOn: today(),
   });
 }
 
@@ -69,14 +69,14 @@ export async function decideQuote(number: string, action: "accept" | "close"): P
     return null;
   }
 
-  const holds = yard.holds.filter((h) => quote.lots.includes(h.lot) && isActive(h, TODAY));
+  const holds = yard.holds.filter((h) => quote.lots.includes(h.lot) && isActive(h, today()));
   const other = holds.find((h) => h.email !== quote.email);
   if (other) throw new ActionError(409, `Lot ${other.lot} is held for ${other.customer} until ${shortDay(other.lastDay)}.`);
   for (const lot of quote.lots) if (!holds.some((h) => h.lot === lot)) slabToSell(yard, lot);
 
   // The customer's own hold has done its work.
-  for (const hold of holds) await store.updateHold(hold.id, { releasedOn: TODAY });
-  const inAWeek = addDays(TODAY, DAYS_TO_CUT);
+  for (const hold of holds) await store.updateHold(hold.id, { releasedOn: today() });
+  const inAWeek = addDays(today(), DAYS_TO_CUT);
   const cutOn = isSunday(inAWeek) ? addDays(inAWeek, 1) : inAWeek;
   await store.setQuoteStatus(number, "Accepted");
   return store.addJob({ quoteNumber: number, customer: quote.customer, title: jobTitle(quote.pieces), cutOn, pieces: quote.pieces, lots: quote.lots, moves: null, doneOn: null });
@@ -84,7 +84,7 @@ export async function decideQuote(number: string, action: "accept" | "close"): P
 
 export async function addSlab(request: SlabRequest): Promise<void> {
   if (!(await store.stones()).some((stone) => stone.id === request.stoneId)) throw new ActionError(422, "Pick a stone from the list.");
-  const added = await store.addSlab({ ...request, arrivedOn: TODAY, parentLot: null, isRemnant: false, cutOn: null });
+  const added = await store.addSlab({ ...request, arrivedOn: today(), parentLot: null, isRemnant: false, cutOn: null });
   if (!added) throw new ActionError(409, "This lot number is already used.");
 }
 
@@ -109,12 +109,12 @@ export async function updateCut(jobId: string, { action, ...change }: CutRequest
   }
   const remnants = result.plan.sheets.flatMap((sheet) =>
     sheet.remnants.map((rect) => ({
-      stoneId: stone.id, widthIn: toQuarter(rect.width), heightIn: toQuarter(rect.height), rack: "F", arrivedOn: TODAY, parentLot: sheet.lot, isRemnant: true, cutOn: null,
+      stoneId: stone.id, widthIn: toQuarter(rect.width), heightIn: toQuarter(rect.height), rack: "F", arrivedOn: today(), parentLot: sheet.lot, isRemnant: true, cutOn: null,
     })),
   );
   // A slab that was booked but not needed stays on its rack.
   const usedLots = result.plan.sheets.map((sheet) => sheet.lot);
-  const racked = await store.finishJob(jobId, { pieces, lots: usedLots, moves, remnants, on: TODAY });
+  const racked = await store.finishJob(jobId, { pieces, lots: usedLots, moves, remnants, on: today() });
   if (!racked) throw new ActionError(409, "This job is already cut.");
   return racked;
 }

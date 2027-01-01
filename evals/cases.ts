@@ -5,7 +5,9 @@ export type EvalCase = {
   name: string;
   message: string;
   /** An answer written down once. It tests our checks, not the model; `--live` asks the model instead. */
-  recorded: Reading;
+  recorded?: Reading;
+  /** The recorded answer is wrong on purpose and shows what our code does with it. A live model is not asked. */
+  isOnlyRecorded?: true;
   /** What must be left after the code has checked the answer. */
   expected: Partial<Draft>;
 };
@@ -49,6 +51,7 @@ export const CASES: EvalCase[] = [
   },
   {
     name: "a wrong conversion is dropped and asked about",
+    isOnlyRecorded: true,
     message: "Straight counter, 9 ft long, 25.5 in deep.",
     // Nine feet are 108 inches. An answer of 118 must not reach a quote.
     recorded: { counters: [counter({ runs: [said(118, "9 ft long")], depth: said(25.5, "25.5 in deep") })], stoneId: null, notes: [] },

@@ -10,9 +10,9 @@ import { SlabRowToScale } from "./SlabRowToScale";
 import { Tile, Tiles } from "./Tiles";
 
 /** Stones in a row on top; below, one slab of the open stone at large, with its other slabs and remnants under it. */
-export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean }) {
+export function SlabsDesk({ slabs, allStones, canAdd }: { slabs: SlabRow[]; allStones: PublicStone[]; canAdd: boolean }) {
   const stones = [...new Map(slabs.map((slab) => [slab.stone.id, slab.stone])).values()];
-  const [stoneId, setStoneId] = useState(stones[0].id);
+  const [stoneId, setStoneId] = useState(stones.at(0)?.id);
   const [lot, setLot] = useState("");
   const [search, setSearch] = useState("");
   const [isAdding, setIsAdding] = useState(false);
@@ -21,7 +21,7 @@ export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean
   const isFound = (stone: PublicStone) =>
     `${stone.name} ${stone.kind} ${stone.color}`.toLowerCase().includes(words) || slabs.some((slab) => slab.stone.id === stone.id && slab.lot.toLowerCase().includes(words));
   const found = stones.filter(isFound);
-  const stone = found.find((s) => s.id === stoneId) ?? found[0];
+  const stone = found.find((s) => s.id === stoneId) ?? found.at(0);
   const onRack = slabs.filter((slab) => slab.stone.id === stone?.id && slab.status.state !== "gone");
   // A lot typed into the search opens that very slab.
   const slab = onRack.find((s) => s.lot === lot) ?? onRack.find((s) => words && s.lot.toLowerCase().includes(words)) ?? onRack[0];
@@ -46,7 +46,7 @@ export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean
               </button>
             </li>
           ))}
-          {found.length === 0 && <li className="quiet">Nothing matches “{search}”.</li>}
+          {found.length === 0 && <li className="quiet">{words ? `Nothing matches “${search}”.` : "The racks are empty."}</li>}
         </ul>
 
         {stone && (
@@ -74,7 +74,7 @@ export function SlabsDesk({ slabs, canAdd }: { slabs: SlabRow[]; canAdd: boolean
           </div>
         )}
       </div>
-      {isAdding && <AddSlab stones={stones} onClose={() => setIsAdding(false)} />}
+      {isAdding && <AddSlab stones={allStones} onClose={() => setIsAdding(false)} />}
     </>
   );
 }

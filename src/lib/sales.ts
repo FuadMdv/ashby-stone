@@ -1,5 +1,5 @@
 import { photo } from "./data/stones";
-import { addDays, daysBetween, monthDay, shortDay, TODAY } from "./clock";
+import { addDays, daysBetween, monthDay, shortDay, today } from "./clock";
 import type { DraftCounter } from "./ai/reading";
 import { withUsualSizes } from "./draft-counter";
 import { EXAMPLE } from "./ai/example";
@@ -56,19 +56,19 @@ function rowsOf(yard: YardData, quotes: Quote[]): QuoteRow[] {
       cents: quote.price.totalCents,
       writtenOn: monthDay(quote.createdOn),
       measureOn: quote.measureOn && monthDay(quote.measureOn),
-      waitedDays: daysBetween(quote.createdOn, TODAY),
+      waitedDays: daysBetween(quote.createdOn, today()),
     };
   });
 }
 
 /** A quote counts in the week it was written, and stays there when it is won. So won money is always a part of quoted money. */
 export function salesByWeek(yard: YardData): { weeks: Week[]; all: Money; waiting: QuoteRow[] } {
-  const firstMonday = addDays(mondayOf(TODAY), -7 * (WEEKS_SHOWN - 1));
+  const firstMonday = addDays(mondayOf(today()), -7 * (WEEKS_SHOWN - 1));
   const shown = yard.quotes.filter((quote) => quote.createdOn >= firstMonday);
   const weeks = Array.from({ length: WEEKS_SHOWN }, (_, i) => {
     const monday = addDays(firstMonday, 7 * i);
     const quotes = shown.filter((quote) => mondayOf(quote.createdOn) === monday);
-    return { monday, label: monday === mondayOf(TODAY) ? "This week" : monthDay(monday), ...moneyOf(quotes), quotes: toRows(yard, quotes) };
+    return { monday, label: monday === mondayOf(today()) ? "This week" : monthDay(monday), ...moneyOf(quotes), quotes: toRows(yard, quotes) };
   });
   return { weeks, all: moneyOf(shown), waiting: toRows(yard, byStatus(yard.quotes, "New")) };
 }
@@ -77,14 +77,14 @@ export type DayFigures = { wonCents: number; wonJobs: number; holds: number; end
 
 /** The four figures of the home screen. */
 export function dayFigures(yard: YardData, weeks: Week[]): DayFigures {
-  const holds = yard.holds.filter((hold) => isActive(hold, TODAY));
+  const holds = yard.holds.filter((hold) => isActive(hold, today()));
   const cuts = yard.jobs.filter((job) => !job.doneOn).map((job) => job.cutOn).sort();
   const won = weeks.flatMap((week) => week.quotes).filter((quote) => quote.status === "Accepted");
   return {
     wonCents: won.reduce((sum, quote) => sum + quote.cents, 0),
     wonJobs: won.length,
     holds: holds.length,
-    endToday: holds.filter((hold) => hold.lastDay === TODAY).length,
+    endToday: holds.filter((hold) => hold.lastDay === today()).length,
     cuts: cuts.length,
     nextCut: cuts.length ? shortDay(cuts[0]) : null,
     freeSlabs: freeSlabs(yard).length,

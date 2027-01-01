@@ -2,15 +2,17 @@ import { FileText, Grid2x2, Hourglass, House, Layers2, MessageSquareText, Scisso
 import type { Metadata } from "next";
 import { OfficeShell, type MenuItem } from "@/components/admin/OfficeShell";
 import { PersonSwitch } from "@/components/admin/PersonSwitch";
+import { SignOut } from "@/components/sign-in/SignOut";
 import { can } from "@/lib/roles";
-import { currentRole } from "@/lib/session";
+import { currentPerson, isDemo } from "@/lib/session";
 import { loadYard, menuCounts } from "@/lib/yard";
 import "./shell.css";
 
 export const metadata: Metadata = { title: "Office" };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [role, yard] = await Promise.all([currentRole(), loadYard()]);
+  const { name, role } = await currentPerson();
+  const yard = await loadYard();
   const counts = menuCounts(yard);
   const sales: MenuItem[] = [
     { href: "/admin", label: "Home", icon: <House /> },
@@ -24,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/yard", label: "Yard", icon: <Grid2x2 /> },
   ];
   return (
-    <OfficeShell menu={can(role, "manage-quotes") ? [...sales, ...stone] : stone} person={<PersonSwitch role={role} />}>
+    <OfficeShell menu={can(role, "manage-quotes") ? [...sales, ...stone] : stone} person={isDemo() ? <PersonSwitch role={role} /> : <div className="person"><SignOut name={name} /></div>}>
       {children}
     </OfficeShell>
   );

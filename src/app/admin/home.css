@@ -72,6 +72,8 @@
 
 /* ---------- Quotes ---------- */
 .quote-table { order: 2; grid-column: span 2; }
+/* A shop without an open message uses the whole width. */
+.home:not(:has(.question)) .quote-table { grid-column: 1 / -1; }
 .quote-table header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .quote-table h2 { margin-right: auto; }
 .quote-table .search { width: 220px; height: 38px; }

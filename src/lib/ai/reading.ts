@@ -3,9 +3,8 @@ import { STONES } from "../data/stones";
 import { questionsFor } from "../draft-counter";
 import { toQuarter } from "../inches";
 import { LIMITS, SHAPE_INFO, SHAPES, type Shape } from "../layout";
+import type { Stone } from "../types";
 import { lengthsIn } from "./numbers";
-
-const STONE_IDS = STONES.map((stone) => stone.id) as [string, ...string[]];
 
 /** A length together with the words it came from, so the code can check one against the other. */
 const length = z.object({ inches: z.number().nullable(), words: z.string().nullable() });
@@ -22,7 +21,7 @@ export const readingSchema = z.object({
       cooktops: z.number().int(),
     }),
   ),
-  stoneId: z.enum(STONE_IDS).nullable(),
+  stoneId: z.string().nullable(),
   /** Other wishes, copied word for word. */
   notes: z.array(z.string()),
 });
@@ -45,7 +44,7 @@ const MENTIONS = {
  * Takes nothing from the model on trust. A length stays only if its words are in the message and mean that length.
  * Everything else becomes a gap, and every gap becomes a question written by the code.
  */
-export function checkReading(message: string, reading: Reading): Draft {
+export function checkReading(message: string, reading: Reading, stones: Stone[] = STONES): Draft {
   const text = plain(message);
   const isQuoted = (words: string | null): words is string => !!words && text.includes(plain(words));
 
@@ -66,5 +65,6 @@ export function checkReading(message: string, reading: Reading): Draft {
     cooktops: cutouts(counter.cooktops, MENTIONS.cooktop),
   }));
 
-  return { counters, stoneId: reading.stoneId, notes: reading.notes.filter(isQuoted).slice(0, 6), questions: questionsFor(counters) };
+  const isOurs = stones.some((stone) => stone.id === reading.stoneId);
+  return { counters, stoneId: isOurs ? reading.stoneId : null, notes: reading.notes.filter(isQuoted).slice(0, 6), questions: questionsFor(counters) };
 }

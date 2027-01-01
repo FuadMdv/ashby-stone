@@ -4,6 +4,7 @@ import { quoteRequest } from "@/lib/requests";
 
 export const POST = route({
   body: quoteRequest,
+  permission: "manage-quotes",
   run: async (body) => {
     const { number, price } = await requestQuote(body);
     return { number, totalCents: price.totalCents };

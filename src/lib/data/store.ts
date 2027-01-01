@@ -1,8 +1,13 @@
 import type { Hold, Job, Quote, QuoteStatus, Slab, Stone } from "../types";
 import { database, postgresState, sharedStore } from "../shared-state";
+import { companyDatabase } from "@/company/database";
+import { tableState } from "@/company/table-state";
+import { companyTables } from "@/company/tables";
 import { seed } from "./seed";
 
-/** Everything the app asks of its database. For a real yard, these methods are written once more on the tables in supabase/migrations. */
+export type Data = { stones: Stone[]; slabs: Slab[]; holds: Hold[]; quotes: Quote[]; jobs: Job[] };
+
+/** Everything the app asks of its data. The rules are written once: src/company runs them on a shop's own tables too. */
 export interface Store {
   stones(): Promise<Stone[]>;
   slabs(): Promise<Slab[]>;
@@ -25,7 +30,7 @@ export interface Store {
 const numberIn = (id: string) => Number(id.replace(/\D/g, ""));
 const nextId = (prefix: string, ids: string[]) => `${prefix}-${Math.max(0, ...ids.map(numberIn)) + 1}`;
 
-export function memoryStore(data = seed()): Store {
+export function memoryStore(data: Data = seed()): Store {
   const copy = async <T>(value: T): Promise<T> => structuredClone(value);
 
   return {
@@ -81,9 +86,13 @@ export function memoryStore(data = seed()): Store {
   };
 }
 
+export const READS = ["stones", "slabs", "holds", "quotes", "jobs"] as const;
+
 function openStore(): Store {
+  const company = companyDatabase();
+  if (company) return sharedStore(tableState(company, companyTables), memoryStore, READS);
   const db = database();
-  return db ? sharedStore(postgresState(db, seed), memoryStore, ["stones", "slabs", "holds", "quotes", "jobs"]) : memoryStore();
+  return db ? sharedStore(postgresState<Data>(db, seed), memoryStore, READS) : memoryStore();
 }
 
 // The dev server reloads modules on every edit; the global keeps one yard alive between reloads.

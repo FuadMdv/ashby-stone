@@ -22,13 +22,14 @@ const firstGap = (counters: DraftCounter[]) => Math.max(0, counters.findIndex((c
 
 type MessageDeskProps = {
   example: string;
-  hasKey: boolean;
+  /** What to know while Claude is off. */
+  note: string | null;
   stoneNames: Record<string, string>;
   /** The reading of the example. */
   initialDraft: MessageDraft | null;
 };
 
-export function MessageDesk({ example, hasKey, stoneNames, initialDraft }: MessageDeskProps) {
+export function MessageDesk({ example, note, stoneNames, initialDraft }: MessageDeskProps) {
   const { send, isSending, problem } = useSend();
   const [message, setMessage] = useState(example);
   const [draft, setDraft] = useState(initialDraft);
@@ -84,7 +85,7 @@ export function MessageDesk({ example, hasKey, stoneNames, initialDraft }: Messa
         <h2>{draft ? "Message" : "What did the contractor write?"}</h2>
         <textarea aria-label="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
         <button className={draft ? "btn" : "btn btn-primary"} disabled={isSending} onClick={read}><MessageSquareText /> {draft ? "Read again" : "Find the sizes"}</button>
-        {!hasKey && <p className="quiet">Claude is off right now, so this shows a saved reading of the example message.</p>}
+        {note && <p className="quiet">{note}</p>}
         {problem && <p className="bad" role="alert">{problem}</p>}
         {reading && <Findings reading={reading} />}
       </section>

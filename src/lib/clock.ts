@@ -1,5 +1,16 @@
-/** "Today" is fixed, so the sample yard always shows the same holds and dates. A live copy would read the clock here. */
+import { hasRealClock, wallTime } from "@/company/clock";
+
+/** The sample yard belongs to one fixed day, so it always shows the same holds and dates. */
 export const TODAY = "2026-11-17";
+
+/** New York time. */
+export const TIME_ZONE = "America/New_York";
+export const today = () => (hasRealClock() ? wallTime(TIME_ZONE).slice(0, 10) : TODAY);
+
+export function greeting() {
+  const hour = hasRealClock() ? Number(wallTime(TIME_ZONE).slice(11, 13)) : 9;
+  return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+}
 
 const DAY = 86_400_000;
 const toDate = (day: string) => new Date(`${day}T12:00:00Z`);

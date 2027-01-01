@@ -1,4 +1,4 @@
-import { daysBetween, TODAY } from "./clock";
+import { daysBetween, today } from "./clock";
 import { photo } from "./data/stones";
 import { store } from "./data/store";
 import { extendedEnd, isActive, OLD_REMNANT_DAYS } from "./holds";
@@ -18,7 +18,7 @@ export async function loadYard(): Promise<YardData> {
 
 export const stoneOf = (yard: YardData, slab: Slab) => yard.stones.find((stone) => stone.id === slab.stoneId)!;
 export const findSlab = (yard: YardData, lot: string) => yard.slabs.find((slab) => slab.lot === lot);
-export const statusOf = (yard: YardData, slab: Slab) => slabStatus(slab, yard.holds, yard.jobs, TODAY);
+export const statusOf = (yard: YardData, slab: Slab) => slabStatus(slab, yard.holds, yard.jobs, today());
 export const onRacks = (yard: YardData) => yard.slabs.filter((slab) => !slab.cutOn);
 /** Slabs a new customer can still have. */
 export const freeSlabs = (yard: YardData) => onRacks(yard).filter((slab) => statusOf(yard, slab).state === "free");
@@ -52,8 +52,8 @@ export type SlabRow = {
 export function slabRows(yard: YardData, role: Role): SlabRow[] {
   return yard.slabs.map((slab) => {
     const stone = stoneOf(yard, slab);
-    const daysHere = daysBetween(slab.arrivedOn, TODAY);
-    const hold = yard.holds.find((h) => h.lot === slab.lot && isActive(h, TODAY));
+    const daysHere = daysBetween(slab.arrivedOn, today());
+    const hold = yard.holds.find((h) => h.lot === slab.lot && isActive(h, today()));
     const job = yard.jobs.find((j) => j.lots.includes(slab.lot));
     return {
       lot: slab.lot,
@@ -91,7 +91,7 @@ export type HoldRow = {
 
 export function holdRows(yard: YardData, role: Role): HoldRow[] {
   return yard.holds
-    .filter((hold) => isActive(hold, TODAY))
+    .filter((hold) => isActive(hold, today()))
     .sort((a, b) => a.lastDay.localeCompare(b.lastDay) || a.placedOn.localeCompare(b.placedOn))
     .map((hold) => {
       const slab = findSlab(yard, hold.lot)!;
@@ -107,7 +107,7 @@ export function holdRows(yard: YardData, role: Role): HoldRow[] {
 /** The small numbers in the menu: things waiting for someone. */
 export function menuCounts(yard: YardData) {
   return {
-    holds: yard.holds.filter((hold) => isActive(hold, TODAY)).length,
+    holds: yard.holds.filter((hold) => isActive(hold, today())).length,
     cuts: yard.jobs.filter((job) => !job.doneOn).length,
     quotes: yard.quotes.filter((quote) => quote.status === "New").length,
   };
